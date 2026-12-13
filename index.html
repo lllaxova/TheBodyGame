@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Начало игры — KillCritic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="case-home start-page">
+    <main class="case-home-layout">
+        <div class="start-scene">
+            <img class="room-image" src="img/main/TheBodyStartPage.png" width="942" height="1670" alt="Фанатская игра по сериалу The Body.">
+            <a class="room-hotspot start-game-link" href="main/main.html" aria-label="Начать игру"></a>
+        </div>
+    </main>
+    <dialog class="case-home-verdict start-dialog" id="start-dialog" aria-labelledby="start-question" aria-describedby="restart-note">
+        <h2 id="start-question">Продолжить игру?</h2>
+        <p id="restart-note">Если начать заново, все улики придется найти снова.</p>
+        <div class="start-actions">
+            <button type="button" class="btn btn-primary" id="continue-game" autofocus>Продолжить игру</button>
+            <button type="button" class="btn btn-secondary" id="restart-game">Начать заново</button>
+        </div>
+        <form method="dialog">
+            <button class="icon-button" aria-label="Закрыть">×</button>
+        </form>
+        <p id="restart-error" role="alert" hidden>Не удалось сбросить прогресс. Проверьте доступ к хранилищу браузера.</p>
+    </dialog>
+    <script src="js/clues.js"></script>
+</body>
+</html>

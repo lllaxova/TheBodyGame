@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Главная — KillCritic</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="case-home">
+    <main class="case-home-layout">
+        <div class="case-mobile-header">
+            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
+            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
+        </div>
+        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
+            <a href="main.html" aria-current="page">Главная</a>
+            <a href="map.html">Локации</a>
+            <a href="witnesses.html">Свидетели</a>
+            <a href="clues.html">Улики</a>
+            <a href="../evidence/confession-box.html">Исповеди</a>
+            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
+        </nav>
+        <div class="case-scene-window">
+            <div class="case-home-scene intro-scene">
+                <picture>
+                    <source media="(pointer: coarse), (max-width: 767px)" srcset="../img/main/Main_Mobile.png" width="942" height="1670">
+                    <img src="../img/main/Main.png" width="1672" height="941" alt="The Last Confession. В школе объявляют неделю покаяния. Ученицы доверяют бумаге свои самые страшные тайны. Но кто-то превращает их признания в оружие.">
+                </picture>
+                <button type="button" class="intro-vision" data-vision="intro-vision" aria-haspopup="dialog" aria-label="Видение">Видение</button>
+            </div>
+        </div>
+    </main>
+    <dialog class="vision-dialog" id="intro-vision" aria-label="Видение" aria-describedby="intro-message">
+        <div class="vision-frame">
+            <div class="vision-message vision-story" id="intro-message">
+                <p>После того как Грейс очнулась, а Аня призналась в содеянном, руководство школы объявляет Неделю покаяния.</p>
+                <p>Каждая ученица должна анонимно написать о своих грехах и оставить признание в специальном ящике в часовне.</p>
+                <p>В конце недели исповеди будут сожжены во время общей молитвы в знак духовного очищения. Никто не должен их прочитать.</p>
+                <p>Однако на третий день ученицы начинают получать анонимные письма с цитатами из собственных исповедей.</p>
+                <p>Все письма заканчиваются одинаковой фразой:<br><em>«Бог прощает. Я — нет».</em></p>
+                <p>На следующий вечер в часовне находят без сознания Клэр. Рядом с ней лежат разорванное письмо и фрагмент серебряного браслета.</p>
+                <p>Девушку госпитализируют. Администрация предполагает, что произошел несчастный случай.</p>
+                <p>Игроку предстоит выяснить, кто напал на Клэр и кто стоит за анонимными письмами.</p>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="icon-button" aria-label="Закрыть видение" autofocus></button>
+            </form>
+        </div>
+    </dialog>
+    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Раскрыть преступление</h2>
+        <p>Раздел для финальной версии пока недоступен.</p>
+        <form method="dialog">
+            <button type="submit" class="case-home-solve">Закрыть</button>
+        </form>
+    </dialog>
+    <script src="../js/case-navigation.js"></script>
+    <script src="../js/visions.js"></script>
+</body>
+</html>

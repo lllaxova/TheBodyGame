@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Локации — KillCritic</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="case-home">
+    <main class="case-home-layout" aria-label="Карта монастыря">
+        <div class="case-mobile-header">
+            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
+            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
+        </div>
+        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
+            <a href="main.html">Главная</a>
+            <a href="map.html" aria-current="page">Локации</a>
+            <a href="witnesses.html">Свидетели</a>
+            <a href="clues.html">Улики</a>
+            <a href="../evidence/confession-box.html">Исповеди</a>
+            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
+        </nav>
+        <a class="room-map-link" href="main.html" aria-label="Вернуться на главную"><span aria-hidden="true">←</span></a>
+        <div class="case-scene-window">
+            <div class="case-home-scene map-scene">
+                <picture>
+                    <source media="(pointer: coarse), (max-width: 767px)" srcset="../img/main/Map_Mobile.png" width="941" height="1671">
+                    <img src="../img/main/Map.png" width="1671" height="941" alt="План монастыря. Доступны комната Клэр, часовня и кабинет сестры Терезы.">
+                </picture>
+                <a class="room-hotspot map-room-link" href="claries-room.html" aria-label="Войти в комнату Клэр"></a>
+                <a class="room-hotspot map-chapel-link" href="chapel.html" aria-label="Войти в часовню"></a>
+                <a class="room-hotspot map-office-link" href="sister-teresa-office.html" aria-label="Войти в кабинет сестры Терезы"></a>
+            </div>
+        </div>
+    </main>
+    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Раскрыть преступление</h2>
+        <p>Раздел для финальной версии пока недоступен.</p>
+        <form method="dialog">
+            <button type="submit" class="case-home-solve">Закрыть</button>
+        </form>
+    </dialog>
+    <script src="../js/case-navigation.js"></script>
+    <script src="../js/clues.js"></script>
+</body>
+</html>

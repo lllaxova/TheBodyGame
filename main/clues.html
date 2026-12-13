@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Улики — KillCritic</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="case-home clues-page">
+    <main class="case-home-layout">
+        <div class="case-mobile-header">
+            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
+            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
+        </div>
+        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
+            <a href="main.html">Главная</a>
+            <a href="map.html">Локации</a>
+            <a href="witnesses.html">Свидетели</a>
+            <a href="clues.html" aria-current="page">Улики</a>
+            <a href="../evidence/confession-box.html">Исповеди</a>
+            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
+        </nav>
+        <a class="room-map-link" href="main.html" aria-label="Вернуться на главную"><span aria-hidden="true">←</span></a>
+        <div class="case-home-scene clues-scene">
+            <img src="../img/evidence/Evidence_Mobile.png" width="942" height="1670" alt="Улики">
+            <span class="clue-row" data-clue="claries-diary"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Дневник Клэр — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="claries-phone"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Телефон Клэр — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="teresa-diary"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Дневник сестры Терезы — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="emily-case-file"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Личное дело Эмили — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="confession-box"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Исповеди — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="sealed-letter"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Анонимное письмо — улика еще не раскрыта"></button></span>
+            <span class="clue-row" data-clue="duty-log"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Журнал дежурств — улика еще не раскрыта"></button></span>
+            <span class="clue-row"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Последняя исповедь — улика еще не раскрыта"></button></span>
+        </div>
+    </main>
+    <dialog class="case-home-verdict locked-clue-dialog" id="locked-clue-dialog" aria-labelledby="locked-clue-title">
+        <h2 id="locked-clue-title">Улика еще не раскрыта</h2>
+        <form method="dialog">
+            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+        </form>
+    </dialog>
+    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Раскрыть преступление</h2>
+        <p>Раздел для финальной версии пока недоступен.</p>
+        <form method="dialog">
+            <button type="submit" class="case-home-solve">Закрыть</button>
+        </form>
+    </dialog>
+    <script src="../js/case-navigation.js"></script>
+    <script src="../js/clues.js"></script>
+</body>
+</html>

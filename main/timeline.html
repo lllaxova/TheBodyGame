@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <!-- Кодировка страницы -->
+    <meta charset="UTF-8">
+
+    <!-- Для правильного отображения на телефонах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Название вкладки браузера -->
+    <title>Хронология — TheBodyGame</title>
+
+    <!-- Подключаем файл со всеми стилями сайта -->
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<!-- Класс страницы нужен, чтобы задать именно этот фон -->
+<body class="page timeline-page">
+
+    <header class="top-panel">
+        <a class="logo" href="main.html">The<span>Body</span>Game</a>
+        <nav class="menu" aria-label="Материалы дела">
+            <a href="about.html">О деле</a>
+            <a href="clues.html">Улики</a>
+            <a href="witnesses.html">Свидетели</a>
+            <a href="timeline.html" aria-current="page">Хронология</a>
+            <a href="documents.html">Документы</a>
+        </nav>
+    </header>
+
+    <main class="timeline-content">
+        <div class="timeline-heading">
+            <span class="case-number">ДЕЛО №17 / МАТЕРИАЛЫ СЛЕДСТВИЯ</span>
+            <h1>ХРОНОЛОГИЯ <span>СОБЫТИЙ</span></h1>
+            <p>Последние часы перед гибелью журналиста. Выберите отрезок времени, чтобы изучить установленное событие.</p>
+        </div>
+
+        <section class="timeline-board" aria-label="Хронология событий">
+            <div class="timeline-track" role="tablist" aria-label="Отрезки времени">
+                <button class="time-segment active" type="button" role="tab" aria-selected="true" id="event-tab-0" aria-controls="event-panel" tabindex="0" data-event="0">
+                    <span class="time">18:00–19:30</span>
+                    <span class="segment-label">Редакция</span>
+                </button>
+                <button class="time-segment" type="button" role="tab" aria-selected="false" id="event-tab-1" aria-controls="event-panel" tabindex="-1" data-event="1">
+                    <span class="time">19:30–21:00</span>
+                    <span class="segment-label">Встреча</span>
+                </button>
+                <button class="time-segment" type="button" role="tab" aria-selected="false" id="event-tab-2" aria-controls="event-panel" tabindex="-1" data-event="2">
+                    <span class="time">21:00–22:15</span>
+                    <span class="segment-label">Подготовка</span>
+                </button>
+                <button class="time-segment" type="button" role="tab" aria-selected="false" id="event-tab-3" aria-controls="event-panel" tabindex="-1" data-event="3">
+                    <span class="time">22:15–23:40</span>
+                    <span class="segment-label">Последний эфир</span>
+                </button>
+                <button class="time-segment" type="button" role="tab" aria-selected="false" id="event-tab-4" aria-controls="event-panel" tabindex="-1" data-event="4">
+                    <span class="time">23:40–00:20</span>
+                    <span class="segment-label">Тишина</span>
+                </button>
+            </div>
+
+            <article class="timeline-card" id="event-panel" role="tabpanel" aria-labelledby="event-tab-0" tabindex="0">
+                <div class="card-index" id="event-index">01</div>
+                <div class="card-copy">
+                    <div class="card-meta">
+                        <span id="event-time">18:00–19:30</span>
+                        <span id="event-status">ПОДТВЕРЖДЕНО</span>
+                    </div>
+                    <h2 id="event-title">Последний день в редакции</h2>
+                    <p id="event-text">Анна заканчивает материал для вечернего эфира. Коллеги замечают, что она несколько раз проверяет телефон и просит никого не заходить в монтажную.</p>
+                    <div class="evidence-line"><span>СВЯЗАННАЯ УЛИКА</span><strong id="event-evidence">Запись с камеры №4</strong></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        const events = [
+            { time: '18:00–19:30', status: 'ПОДТВЕРЖДЕНО', title: 'Последний день в редакции', text: 'Анна заканчивает материал для вечернего эфира. Коллеги замечают, что она несколько раз проверяет телефон и просит никого не заходить в монтажную.', evidence: 'Запись с камеры №4' },
+            { time: '19:30–21:00', status: 'ЧАСТИЧНО ПОДТВЕРЖДЕНО', title: 'Встреча без имени', text: 'Анна покидает редакцию через служебный выход. В календаре отмечена встреча, но имя собеседника удалено. Телефон фиксируется возле старого речного терминала.', evidence: 'Данные геолокации' },
+            { time: '21:00–22:15', status: 'ПОДТВЕРЖДЕНО', title: 'Возвращение в студию', text: 'Журналист возвращается одна и запирается в студии. На сервер загружается новый видеофайл, который исчезает спустя семнадцать минут.', evidence: 'Журнал сервера' },
+            { time: '22:15–23:40', status: 'КЛЮЧЕВОЕ СОБЫТИЕ', title: 'Последний эфир', text: 'Эфир начинается по расписанию. На тридцать второй минуте Анна получает сообщение, меняет тему разговора и обещает показать доказательства после рекламной паузы.', evidence: 'Фрагмент эфира 22:47' },
+            { time: '23:40–00:20', status: 'НЕ УСТАНОВЛЕНО', title: 'Сорок минут тишины', text: 'Сигнал из студии пропадает. Дверь остается запертой изнутри, а резервная камера отключается. В 00:20 тело обнаруживает ночной охранник.', evidence: 'Показания охранника' }
+        ];
+
+        const segments = Array.from(document.querySelectorAll('.time-segment'));
+        const panel = document.querySelector('#event-panel');
+        const fields = {
+            index: document.querySelector('#event-index'), time: document.querySelector('#event-time'),
+            status: document.querySelector('#event-status'), title: document.querySelector('#event-title'),
+            text: document.querySelector('#event-text'), evidence: document.querySelector('#event-evidence')
+        };
+
+        function selectEvent(segment) {
+            const index = Number(segment.dataset.event);
+            const event = events[index];
+            segments.forEach((item) => {
+                item.classList.toggle('active', item === segment);
+                item.setAttribute('aria-selected', item === segment);
+                item.tabIndex = item === segment ? 0 : -1;
+            });
+            fields.index.textContent = String(index + 1).padStart(2, '0');
+            Object.keys(event).forEach((key) => fields[key].textContent = event[key]);
+            panel.setAttribute('aria-labelledby', segment.id);
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            panel.animate([
+                { opacity: .25, transform: 'translateY(8px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+            ], { duration: 260, easing: 'ease-out' });
+        }
+
+        segments.forEach((segment, index) => {
+            segment.addEventListener('click', () => selectEvent(segment));
+            segment.addEventListener('keydown', (event) => {
+                const last = segments.length - 1;
+                const targets = {
+                    ArrowLeft: (index + last) % segments.length,
+                    ArrowUp: (index + last) % segments.length,
+                    ArrowRight: (index + 1) % segments.length,
+                    ArrowDown: (index + 1) % segments.length,
+                    Home: 0,
+                    End: last
+                };
+                if (!Object.hasOwn(targets, event.key)) {
+                    return;
+                }
+
+                event.preventDefault();
+                const target = segments[targets[event.key]];
+                selectEvent(target);
+                target.focus();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
