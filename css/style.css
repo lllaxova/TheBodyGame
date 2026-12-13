@@ -738,32 +738,50 @@ a {
     overflow: hidden;
 }
 
-.intro-vision {
+.intro-story {
     position: absolute;
-    left: 48.4%;
-    top: 88.8%;
-    transform: translate(-50%, -50%);
-    width: 46%;
-    height: 10%;
-    min-height: 44px;
+    inset: 50% 11% 26%;
+    display: grid;
+    align-items: center;
+    text-align: center;
+    font: italic 500 clamp(16px, 4.65cqw, 38px)/1.16 var(--font-story);
+    text-wrap: balance;
+}
+
+.intro-vision {
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: calc(50% + (env(safe-area-inset-left) - env(safe-area-inset-right)) / 2);
+    transform: translateX(-50%);
+    width: min(58vw, clamp(158px, calc(var(--home-viewport-height) * .4), 264px));
+    padding: 0;
     border: 0;
     background: transparent;
-    color: transparent;
     cursor: pointer;
 }
 
+.intro-vision.on-scene {
+    position: absolute;
+    top: 82%;
+    bottom: auto;
+    left: 50%;
+    width: 50%;
+    transform: translate(-50%, -50%);
+}
+
 @media (min-width: 768px) and (not (pointer: coarse)) {
+    /* На Main.png текст уже напечатан. */
+    .intro-story {
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
     .intro-vision {
-        inset: auto 5% 6% auto;
+        left: auto;
+        right: calc(3% + env(safe-area-inset-right));
         transform: none;
-        width: auto;
-        height: auto;
-        padding: 6px 32px;
-        border: 1px solid var(--case-home-red-outline);
-        border-radius: 4px;
-        background: var(--color-bg);
-        color: var(--color-text);
-        font: italic 600 clamp(18px, 1.6vw, 26px) var(--font-story);
     }
 }
 
@@ -846,14 +864,20 @@ a {
 }
 
 @media (hover: hover) {
-    .vision-dialog .icon-button:hover,
     .intro-vision:hover {
+        filter: brightness(1.15);
+    }
+
+    .vision-dialog .icon-button:hover {
         outline: 2px solid var(--color-focus);
         outline-offset: -4px;
     }
 }
 
-.intro-vision:active,
+.intro-vision:active {
+    filter: brightness(.85);
+}
+
 .vision-dialog .icon-button:active {
     background-color: rgb(255 255 255 / .12);
 }
