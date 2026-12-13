@@ -1267,6 +1267,117 @@ a {
 
 }
 
+/* Исповеди */
+.confessions {
+    max-width: 720px;
+}
+
+.confession-choice {
+    position: absolute;
+    right: 9%;
+    transform: translateY(-50%);
+    width: clamp(110px, 30cqw, 176px);
+    height: max(44px, 7cqw);
+    display: grid;
+    align-items: center;
+    font: italic 600 clamp(16px, 4cqw, 24px)/1 var(--font-story);
+}
+
+.confession-choice:nth-of-type(1) { top: 23.6%; }
+.confession-choice:nth-of-type(2) { top: 43%; right: 12%; }
+.confession-choice:nth-of-type(3) { top: 69.8%; right: 15%; }
+.confession-choice:nth-of-type(4) { top: 92.4%; right: 12%; }
+
+.confession-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.confession-choice::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: clamp(23px, 6.4cqw, 44px);
+    border: 1px solid var(--case-home-red-outline);
+    border-radius: 4px;
+    background: var(--color-bg);
+    pointer-events: none;
+}
+
+.confession-choice select {
+    position: relative;
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    padding: 0 1.5em 0 .6em;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.confession-choice option {
+    background: var(--color-bg);
+}
+
+.confession-choice::after {
+    content: "";
+    position: absolute;
+    right: .6em;
+    width: .4em;
+    height: .4em;
+    border: solid var(--color-text);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-25%) rotate(45deg);
+    pointer-events: none;
+}
+
+.confession-mark:not(:empty) {
+    position: absolute;
+    left: .25em;
+    width: 1em;
+    pointer-events: none;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.confession-choice select[aria-invalid] {
+    padding-left: 1.5em;
+}
+
+.confession-choice [aria-invalid="true"] + .confession-mark {
+    color: var(--case-home-red-outline);
+}
+
+.confession-actions {
+    padding: 12px 16px 24px;
+    text-align: center;
+}
+
+.confession-check {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px solid var(--case-home-red-outline);
+    border-radius: 4px;
+    background: var(--color-selection);
+    font: italic 600 20px/1.2 var(--font-story);
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .confession-check:hover {
+        border-color: var(--color-text);
+    }
+}
+
+.confession-check:active {
+    background: var(--color-surface-raised);
+}
+
 /* Улики */
 :root {
     --clue-ruby: #ff172b;

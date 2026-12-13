@@ -49,6 +49,15 @@
         }
     }
 
+    function isFound(id) {
+        try {
+            return localStorage.getItem(key(id)) === '1';
+        } catch {
+            console.warn('Хранилище улик недоступно.');
+            return false;
+        }
+    }
+
     const box = document.getElementById('confession-box');
     let fromChapel = false;
     if (box) {
@@ -59,7 +68,7 @@
             ? new URL(source).href.split(/[?#]/)[0] === chapel.href
             : location.protocol === 'file:';
         fromChapel = from === 'chapel' && cameFromChapel;
-        if (!fromChapel && !history.state?.fromChapel) {
+        if (!fromChapel && !history.state?.fromChapel && !isFound(box.id)) {
             location.replace(chapel);
             return;
         }
@@ -95,24 +104,14 @@
     function refreshClues() {
         for (const row of rows) {
             const id = row.dataset.clue;
-            let found = false;
-            try {
-                found = localStorage.getItem(key(id)) === '1';
-            } catch {
-                console.warn('Хранилище улик недоступно.');
-            }
+            const found = isFound(id);
             const link = row.querySelector('a');
             const button = row.querySelector('.locked-clue');
             button.hidden = found;
             if (found && !link) {
                 const action = document.createElement('a');
-                if (id === 'confession-box') {
-                    action.href = 'chapel.html?from=map';
-                    action.setAttribute('aria-label', 'Исповеди — перейти к ящику в часовне');
-                } else {
-                    action.href = '../evidence/' + id + '.html';
-                    action.setAttribute('aria-label', button.getAttribute('aria-label').split(' — ')[0]);
-                }
+                action.href = '../evidence/' + id + '.html';
+                action.setAttribute('aria-label', button.getAttribute('aria-label').split(' — ')[0]);
                 row.append(action);
             } else if (!found && link) {
                 link.remove();
