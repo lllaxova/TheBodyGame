@@ -7,27 +7,16 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="case-home">
+    <script src="../js/case-navigation.js"></script>
     <main class="case-home-layout">
-        <div class="case-mobile-header">
-            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
-            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
-        </div>
-        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
-            <a href="main.html" aria-current="page">Главная</a>
-            <a href="map.html">Локации</a>
-            <a href="witnesses.html">Свидетели</a>
-            <a href="clues.html">Улики</a>
-            <a href="../evidence/confession-box.html">Исповеди</a>
-            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
-        </nav>
         <div class="case-scene-window">
-            <div class="case-home-scene intro-scene">
+            <div class="case-home-scene intro-scene vision-scene">
                 <picture>
                     <source media="(pointer: coarse), (max-width: 767px)" srcset="../img/main/Main_Mobile.png" width="1006" height="1564">
                     <img src="../img/main/Main.png" width="1672" height="941" alt="The Last Confession">
                 </picture>
                 <p class="intro-story">Ты думала, что знаешь всю правду? В школе объявляют Неделю покаяния. Ученицы доверяют бумаге свои самые страшные тайны. Но кто-то превращает их признания в оружие.</p>
-                <button type="button" class="intro-vision" data-vision="intro-vision" aria-haspopup="dialog">
+                <button type="button" class="vision-button" data-vision="intro-vision" aria-haspopup="dialog">
                     <img src="../img/main/Vision_Button.png" width="1774" height="887" alt="Видение">
                 </button>
             </div>
@@ -50,14 +39,6 @@
             </form>
         </div>
     </dialog>
-    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
-        <h2 id="verdict-title">Раскрыть преступление</h2>
-        <p>Раздел для финальной версии пока недоступен.</p>
-        <form method="dialog">
-            <button type="submit" class="case-home-solve">Закрыть</button>
-        </form>
-    </dialog>
-    <script src="../js/case-navigation.js"></script>
     <script src="../js/visions.js"></script>
 </body>
 </html>

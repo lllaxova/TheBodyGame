@@ -7,38 +7,18 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="room-page">
+    <script src="../js/case-navigation.js"></script>
     <main class="room-view" aria-label="Часовня">
-        <div class="case-mobile-header">
-            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
-            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
-        </div>
-        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
-            <a href="main.html">Главная</a>
-            <a href="map.html" aria-current="page">Локации</a>
-            <a href="witnesses.html">Свидетели</a>
-            <a href="clues.html">Улики</a>
-            <a href="../evidence/confession-box.html">Исповеди</a>
-            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
-        </nav>
-        <a class="room-map-link" href="map.html" aria-label="Вернуться к карте"><span aria-hidden="true">←</span></a>
         <div class="room-frame">
             <picture>
                 <source media="(orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 767px)" srcset="../img/evidence/Chapel_Mobile.png" width="941" height="1672">
                 <img class="room-image" src="../img/evidence/Chapel.png" width="1672" height="941" alt="В часовне на столе лежат письмо в запечатанном конверте и журнал дежурств. За конвертом стоит ящик с исповедями.">
             </picture>
             <a class="room-hotspot chapel-letter" href="../evidence/sealed-letter.html" aria-label="Письмо в конверте"></a>
-            <a class="room-hotspot chapel-box" href="../evidence/confession-box.html" aria-label="Ящик с исповедями"></a>
+            <a class="room-hotspot chapel-box" href="../evidence/confession-box.html?from=chapel" aria-label="Ящик с исповедями"></a>
             <a class="room-hotspot chapel-log" href="../evidence/duty-log.html" aria-label="Журнал дежурств"></a>
         </div>
     </main>
-    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
-        <h2 id="verdict-title">Раскрыть преступление</h2>
-        <p>Раздел для финальной версии пока недоступен.</p>
-        <form method="dialog">
-            <button type="submit" class="case-home-solve">Закрыть</button>
-        </form>
-    </dialog>
-    <script src="../js/case-navigation.js"></script>
     <script src="../js/clues.js"></script>
 </body>
 </html>

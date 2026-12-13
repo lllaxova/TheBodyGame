@@ -1,24 +1,27 @@
-const introButton = document.querySelector('.intro-vision');
-if (introButton) {
-    const scene = introButton.closest('.intro-scene');
-    const image = scene.querySelector('picture img');
-    const header = document.querySelector('.case-mobile-header');
+function trackVisionButton(button) {
+    const scene = button.closest('.vision-scene');
+    const image = scene?.querySelector(':scope > picture > img, :scope > img');
+    if (!image) throw new Error('Для кнопки видения нужна сцена с изображением.');
 
-    function positionIntroButton() {
-        const page = getComputedStyle(document.body);
-        const available = document.documentElement.clientHeight
-            - parseFloat(page.paddingTop) - parseFloat(page.paddingBottom);
-        const height = image.getBoundingClientRect().height;
-        const fits = height > 0 && height <= scene.getBoundingClientRect().height
-            && height + header.getBoundingClientRect().height <= available;
-        introButton.classList.toggle('on-scene', fits);
+    function updatePosition() {
+        const bounds = image.getBoundingClientRect();
+        const frame = scene.getBoundingClientRect();
+        const viewport = document.documentElement;
+        const bottomInset = parseFloat(getComputedStyle(document.body).paddingBottom);
+        // Положение от начала страницы учитывает шапку и не меняется при прокрутке.
+        const fits = bounds.height > 0 && bounds.height <= frame.height
+            && bounds.width <= frame.width && bounds.left >= 0 && bounds.right <= viewport.clientWidth
+            && bounds.top + window.scrollY >= 0
+            && bounds.bottom + window.scrollY + bottomInset <= viewport.clientHeight;
+        button.classList.toggle('on-scene', fits);
+        if (fits) button.style.setProperty('--vision-image-height', bounds.height + 'px');
     }
 
-    const observer = new ResizeObserver(positionIntroButton);
-    for (const element of [document.body, header, scene, image]) observer.observe(element);
-    window.addEventListener('resize', positionIntroButton);
-    image.addEventListener('load', positionIntroButton);
-    positionIntroButton();
+    const observer = new ResizeObserver(updatePosition);
+    for (const element of [document.body, scene, image]) observer.observe(element);
+    window.addEventListener('resize', updatePosition);
+    image.addEventListener('load', updatePosition);
+    updatePosition();
 }
 
 // Значение data-vision совпадает с id окна на текущей странице.
@@ -28,6 +31,7 @@ for (const trigger of document.querySelectorAll('[data-vision]')) {
         throw new Error('Не найдено окно видения: ' + trigger.dataset.vision);
     }
 
+    if (trigger.classList.contains('vision-button')) trackVisionButton(trigger);
     trigger.addEventListener('click', () => {
         trigger.focus({ preventScroll: true });
         dialog.showModal();
@@ -35,11 +39,13 @@ for (const trigger of document.querySelectorAll('[data-vision]')) {
     });
 }
 
-for (const story of document.querySelectorAll('.vision-story')) {
-    const dialog = story.closest('dialog');
+for (const dialog of document.querySelectorAll('.vision-dialog')) {
     dialog.addEventListener('scroll', () => {
         dialog.classList.toggle('is-scrolled', dialog.scrollTop > 0);
     });
+
+    const story = dialog.querySelector('.vision-story');
+    if (!story) continue;
 
     function fitStory() {
         if (!dialog.open) return;

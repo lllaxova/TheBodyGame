@@ -44,15 +44,32 @@
     }
 
     if (from === 'map') {
-        for (const item of document.querySelectorAll('.room-frame .room-hotspot')) {
+        for (const item of document.querySelectorAll('.room-frame .room-hotspot:not(.chapel-box)')) {
             item.search = '?from=room';
         }
     }
 
-    if (from === 'room' && location.pathname.includes('/evidence/')) {
+    const box = document.getElementById('confession-box');
+    let fromChapel = false;
+    if (box) {
+        const chapel = new URL('../main/chapel.html', location.href);
+        const previous = window.navigation?.entries()[window.navigation.currentEntry?.index - 1];
+        const source = document.referrer || previous?.url;
+        const cameFromChapel = source
+            ? new URL(source).href.split(/[?#]/)[0] === chapel.href
+            : location.protocol === 'file:';
+        fromChapel = from === 'chapel' && cameFromChapel;
+        if (!fromChapel && !history.state?.fromChapel) {
+            location.replace(chapel);
+            return;
+        }
+        box.hidden = false;
+    }
+
+    if (fromChapel || (from === 'room' && location.pathname.includes('/evidence/'))) {
         const id = location.pathname.split('/').pop().replace(/\.html$/, '');
 
-        history.replaceState({ fromRoom: true }, '', location.pathname + location.hash);
+        history.replaceState({ fromRoom: true, fromChapel: Boolean(fromChapel) }, '', location.pathname + location.hash);
         try {
             localStorage.setItem(key(id), '1');
         } catch {
@@ -89,8 +106,13 @@
             button.hidden = found;
             if (found && !link) {
                 const action = document.createElement('a');
-                action.href = '../evidence/' + id + '.html';
-                action.setAttribute('aria-label', button.getAttribute('aria-label').split(' — ')[0]);
+                if (id === 'confession-box') {
+                    action.href = 'chapel.html?from=map';
+                    action.setAttribute('aria-label', 'Исповеди — перейти к ящику в часовне');
+                } else {
+                    action.href = '../evidence/' + id + '.html';
+                    action.setAttribute('aria-label', button.getAttribute('aria-label').split(' — ')[0]);
+                }
                 row.append(action);
             } else if (!found && link) {
                 link.remove();

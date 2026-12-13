@@ -7,20 +7,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="room-page">
+    <script src="../js/case-navigation.js"></script>
     <main class="room-view" aria-label="Комната Клэр">
-        <div class="case-mobile-header">
-            <img src="../img/main/Top.png" width="924" height="126" alt="The Last Confession">
-            <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
-        </div>
-        <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования">
-            <a href="main.html">Главная</a>
-            <a href="map.html" aria-current="page">Локации</a>
-            <a href="witnesses.html">Свидетели</a>
-            <a href="clues.html">Улики</a>
-            <a href="../evidence/confession-box.html">Исповеди</a>
-            <button type="button" class="case-home-solve" id="open-verdict">Раскрыть преступление</button>
-        </nav>
-        <a class="room-map-link" href="map.html" aria-label="Вернуться к карте"><span aria-hidden="true">←</span></a>
         <div class="room-frame">
             <picture>
                 <source media="(orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 767px)" srcset="../img/evidence/Claires%20room_Mobile.png" width="942" height="1670">
@@ -30,14 +18,6 @@
             <a class="room-hotspot room-hotspot-phone" href="../evidence/claries-phone.html" aria-label="Открыть телефон Клэр"></a>
         </div>
     </main>
-    <dialog class="case-home-verdict" id="verdict" aria-labelledby="verdict-title">
-        <h2 id="verdict-title">Раскрыть преступление</h2>
-        <p>Раздел для финальной версии пока недоступен.</p>
-        <form method="dialog">
-            <button type="submit" class="case-home-solve">Закрыть</button>
-        </form>
-    </dialog>
-    <script src="../js/case-navigation.js"></script>
     <script src="../js/clues.js"></script>
 </body>
 </html>

@@ -7,10 +7,25 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="room-item-page">
-    <main class="room-item-content">
-        <a class="room-return" href="../main/chapel.html">Вернуться в часовню</a>
-        <h1>Журнал дежурств</h1>
+    <script src="../js/case-navigation.js"></script>
+    <main class="vision-scene duty-log" aria-label="Журнал дежурств">
+        <img class="room-image" src="../img/evidence/duty-log.png" width="1044" height="1507" alt="Журнал дежурств. Время с 17:00 до 20:00. Понедельник — Аня, вторник — Грейс, среда — Рэйчел, четверг — сестра Тереза, пятница — Клэр. Служебная отметка: в понедельник и вторник после окончания дежурства ключ от ящика с исповедями передан сестре Терезе.">
+        <button type="button" class="vision-button" data-vision="duty-log-vision" aria-haspopup="dialog">
+            <img src="../img/main/Vision_Button.png" width="1774" height="887" alt="Видение">
+        </button>
     </main>
+    <dialog class="vision-dialog" id="duty-log-vision" aria-label="Видение" aria-describedby="duty-log-message">
+        <div class="vision-frame">
+            <div class="vision-message vision-story" id="duty-log-message">
+                <p>Странно, правда? Им обещали, что их признания останутся тайной. Но кто-то все-таки решил заглянуть внутрь.</p>
+                <p>Клэр тоже пыталась выяснить правду. Посмотри, что она оставила после себя.</p>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="icon-button" aria-label="Закрыть видение" autofocus></button>
+            </form>
+        </div>
+    </dialog>
     <script src="../js/clues.js"></script>
+    <script src="../js/visions.js"></script>
 </body>
 </html>
