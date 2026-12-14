@@ -2,6 +2,23 @@
     const script = document.currentScript;
     const root = new URL('../', script.src);
     const page = location.pathname.slice(root.pathname.length);
+    const finalPage = 'main/final.html';
+    function canSolve() {
+        try {
+            return localStorage.getItem('killcritic.clue.last-confession') === '1';
+        } catch {
+            return false;
+        }
+    }
+
+    if (page === finalPage) {
+        const checkAccess = () => {
+            if (!canSolve()) location.replace(new URL('main/clues.html', root));
+        };
+        checkAccess();
+        window.addEventListener('pageshow', checkAccess);
+        window.addEventListener('storage', checkAccess);
+    }
     const sections = [
         ['main/main.html', 'Главная'],
         ['main/map.html', 'Локации'],
@@ -17,6 +34,7 @@
     }
 
     function currentSection() {
+        if (page === finalPage) return finalPage;
         if (sections.some(([path]) => path === page)) return page;
         if (document.body.classList.contains('room-page') || page === 'evidence/confession-box.html') {
             return 'main/map.html';
@@ -41,7 +59,7 @@
         </div>
         <dialog class="case-home-verdict" aria-labelledby="verdict-title">
             <h2 id="verdict-title">Раскрыть преступление</h2>
-            <p>Раздел для финальной версии пока недоступен.</p>
+            <p>Вы еще не готовы раскрыть преступление, найдите все улики</p>
             <form method="dialog">
                 <button type="submit" class="case-home-solve">Закрыть</button>
             </form>
@@ -51,6 +69,11 @@
     const menu = header.querySelector('nav');
     const verdict = header.querySelector('dialog');
     const solve = menu.querySelector('button');
+    const finalLink = document.createElement('a');
+    finalLink.href = new URL(finalPage, root);
+    finalLink.textContent = solve.textContent;
+    if (page === finalPage) finalLink.setAttribute('aria-current', 'page');
+    solve.setAttribute('aria-haspopup', 'dialog');
     for (const [path, title] of sections) {
         const link = document.createElement('a');
         link.href = new URL(path, root);
@@ -75,6 +98,10 @@
     });
 
     function setMenu(open) {
+        if (open) {
+            const action = canSolve() ? finalLink : solve;
+            if (action !== menu.lastElementChild) menu.lastElementChild.replaceWith(action);
+        }
         menu.hidden = !open;
         toggle.setAttribute('aria-expanded', String(open));
     }
@@ -94,6 +121,10 @@
     });
     window.addEventListener('pagehide', () => setMenu(false));
     solve.addEventListener('click', () => {
+        if (canSolve()) {
+            location.assign(finalLink.href);
+            return;
+        }
         setMenu(false);
         toggle.focus();
         verdict.showModal();

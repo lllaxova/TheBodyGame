@@ -927,10 +927,71 @@ a {
 
 .witness-profile,
 .sealed-letter,
+.teresa-diary,
 .claries-diary,
 .duty-log {
     max-width: 640px;
     margin-inline: auto;
+}
+
+.teresa-diary {
+    container-type: inline-size;
+    --vision-y: 83%;
+    --vision-button-width: 46%;
+}
+
+.diary-family .paper-choice {
+    left: 50%;
+    width: 58%;
+    height: max(44px, 8cqw);
+    transform: translate(-50%, -50%);
+    justify-content: center;
+}
+
+/* Чистое поле четвертой записки со стрелкой, без подписи «Автор». */
+.diary-family .paper-choice::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 520 / 66;
+    background: url("../img/evidence/Confessions_Mobile.png?v=3") 68% 81.7% / 193.46% auto no-repeat;
+    border-radius: 1.8cqw;
+    box-shadow: 0 .25cqw .6cqw rgb(36 21 15 / 35%);
+    pointer-events: none;
+}
+
+.diary-family .paper-value {
+    position: relative;
+    margin-right: 6%;
+}
+
+.diary-family .paper-choice:nth-of-type(1) { top: 32.3%; }
+.diary-family .paper-choice:nth-of-type(2) { top: 50.2%; }
+.diary-family .paper-choice:nth-of-type(3) { top: 68.2%; }
+
+.diary-pages:not([hidden]) {
+    top: 60%;
+}
+
+.diary-pages .phone-arrow[hidden] {
+    display: none;
+}
+
+.diary-pages .phone-arrow[data-step="1"] {
+    margin-left: auto;
+}
+
+.diary-pages .phone-arrow img {
+    filter: drop-shadow(0 1px 2px var(--background));
+}
+
+.diary-pages [role="status"] {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 6px 12px;
+    background: var(--color-bg);
+    color: var(--color-text);
 }
 
 /* Личные дела свидетелей */
@@ -1489,21 +1550,21 @@ a {
     max-width: 720px;
 }
 
-.confession-choice {
+.paper-choice {
     position: absolute;
-    right: 9%;
-    transform: translateY(-50%);
-    width: clamp(110px, 30cqw, 176px);
-    height: max(44px, 7cqw);
-    display: grid;
+    transform: translateY(-50%) rotate(var(--note-angle, 0deg));
+    height: max(44px, 5.2cqw);
+    display: flex;
     align-items: center;
-    font: italic 600 clamp(16px, 4cqw, 24px)/1 var(--font-story);
+    font: italic 600 clamp(14px, 3.9cqw, 28px)/1 var(--font-story);
+    --print-color: var(--file-heading);
 }
 
-.confession-choice:nth-of-type(1) { top: 23.6%; }
-.confession-choice:nth-of-type(2) { top: 43%; right: 12%; }
-.confession-choice:nth-of-type(3) { top: 69.8%; right: 15%; }
-.confession-choice:nth-of-type(4) { top: 92.4%; right: 12%; }
+/* Центры строк «Автор» на Confessions_Mobile.png (1006 × 1564). */
+.confession-choice:nth-of-type(1) { top: 19.55%; left: 37%; width: 45%; --note-angle: -2deg; }
+.confession-choice:nth-of-type(2) { top: 35.9%; left: 35%; width: 48%; --note-angle: 1deg; }
+.confession-choice:nth-of-type(3) { top: 60.1%; left: 29.3%; width: 51%; --note-angle: -1deg; }
+.confession-choice:nth-of-type(4) { top: 80.3%; left: 33.3%; width: 51%; }
 
 .confession-label {
     position: absolute;
@@ -1513,86 +1574,54 @@ a {
     clip-path: inset(50%);
 }
 
-.confession-choice::before {
-    content: "";
+.paper-choice select {
     position: absolute;
-    width: 100%;
-    height: clamp(23px, 6.4cqw, 44px);
-    border: 1px solid var(--case-home-red-outline);
-    border-radius: 4px;
-    background: var(--color-bg);
-    pointer-events: none;
-}
-
-.confession-choice select {
-    position: relative;
-    appearance: none;
+    inset: 0;
     width: 100%;
     height: 100%;
-    padding: 0 1.5em 0 .6em;
-    border: 0;
-    background: transparent;
-    font: inherit;
+    opacity: 0;
     cursor: pointer;
-}
-
-.confession-choice option {
+    font: inherit;
     background: var(--color-bg);
+    color: var(--color-text);
 }
 
-.confession-choice::after {
-    content: "";
-    position: absolute;
-    right: .6em;
-    width: .4em;
-    height: .4em;
-    border: solid var(--color-text);
-    border-width: 0 2px 2px 0;
-    transform: translateY(-25%) rotate(45deg);
+.paper-choice:focus-within {
+    outline: 2px solid var(--file-heading);
+    outline-offset: -2px;
+}
+
+.confession-mark,
+.paper-value {
     pointer-events: none;
 }
 
-.confession-mark:not(:empty) {
-    position: absolute;
-    left: .25em;
-    width: 1em;
-    pointer-events: none;
+.confession-mark {
+    width: 1.5em;
     text-align: center;
     font-family: Arial, sans-serif;
 }
 
-.confession-choice select[aria-invalid] {
-    padding-left: 1.5em;
-}
-
-.confession-choice [aria-invalid="true"] + .confession-mark {
-    color: var(--case-home-red-outline);
-}
-
-.confession-actions {
-    padding: 12px 16px 24px;
-    text-align: center;
-}
-
 .confession-check {
-    width: 100%;
-    min-height: 48px;
-    padding: 8px;
-    border: 1px solid var(--case-home-red-outline);
-    border-radius: 4px;
-    background: var(--color-selection);
-    font: italic 600 20px/1.2 var(--font-story);
+    position: absolute;
+    left: 50%;
+    top: 93.3%;
+    transform: translate(-50%, -50%);
+    width: 41%;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
 }
 
-@media (hover: hover) {
-    .confession-check:hover {
-        border-color: var(--color-text);
-    }
+.confession-check img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .confession-check:active {
-    background: var(--color-surface-raised);
+    scale: .98;
 }
 
 /* Улики */
@@ -1624,7 +1653,8 @@ a {
     border-radius: 4px;
 }
 
-.locked-clue {
+.locked-clue,
+.final-clue {
     width: 100%;
     padding: 0;
     border: 0;
@@ -1633,13 +1663,15 @@ a {
 }
 
 .locked-clue:not([hidden]),
+.final-clue,
 .clue-row a {
     display: block;
     height: 100%;
     min-height: 44px;
 }
 
-.clue-row a::after {
+.clue-row a::after,
+.final-clue.is-available::after {
     content: "";
     position: absolute;
     left: var(--gem-x);
@@ -1689,6 +1721,17 @@ a {
 
 .clue-row:last-child {
     top: 90.52%;
+    --gem-x: 92%;
+}
+
+#confession-story {
+    overflow-y: auto;
+}
+
+#confession-title {
+    flex: none;
+    margin: 0;
+    font: 700 1.45em/1.1 var(--font-story);
 }
 
 @media (pointer: coarse), (max-width: 1023px) {

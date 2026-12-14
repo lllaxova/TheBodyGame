@@ -6,15 +6,15 @@
     <meta name="supported-color-schemes" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Исповеди — KillCritic</title>
-    <link rel="stylesheet" href="../css/style.css?v=palette-2">
+    <link rel="stylesheet" href="../css/style.css?v=paper-choice-1">
 </head>
 <body class="case-home">
     <script src="../js/case-navigation.js"></script>
     <main class="case-home-layout confessions" id="confession-box" hidden>
         <form id="confession-quiz" aria-label="Определите, кому принадлежит каждая исповедь" novalidate>
             <div class="case-home-scene confessions-scene">
-                <img src="../img/evidence/Confessions_Mobile.png" width="1006" height="1564" alt="Четыре анонимные исповеди учениц. Записки расположены сверху вниз.">
-                <label class="confession-choice">
+                <img src="../img/evidence/Confessions_Mobile.png?v=3" width="1006" height="1564" alt="Четыре анонимные исповеди учениц. Записки расположены сверху вниз.">
+                <label class="confession-choice paper-choice">
                     <span class="confession-label">Исповедь № 01. Я знала, что они издеваются над Эмили. Иногда пыталась ее защитить. Но когда она попросила меня рассказать все преподавателям, я испугалась. Я сохранила ее письмо. Кто написал записку?</span>
                     <select name="note-1" required aria-describedby="result-1">
                         <option value="">Выбрать</option>
@@ -23,9 +23,10 @@
                         <option>Клэр</option>
                         <option>Рэйчел</option>
                     </select>
-                    <span class="confession-mark" aria-hidden="true"></span>
+                    <span class="confession-mark print-text" aria-hidden="true"></span>
+                    <span class="paper-value print-text" aria-hidden="true">Выбрать</span>
                 </label>
-                <label class="confession-choice">
+                <label class="confession-choice paper-choice">
                     <span class="confession-label">Исповедь № 02. Я виновата в том, что произошло с Грейс. Это я отвезла ее домой. Это моя вина. Мне очень жаль. Я хочу спасти свою душу! Кто написал записку?</span>
                     <select name="note-2" required aria-describedby="result-2">
                         <option value="">Выбрать</option>
@@ -34,9 +35,10 @@
                         <option>Клэр</option>
                         <option>Рэйчел</option>
                     </select>
-                    <span class="confession-mark" aria-hidden="true"></span>
+                    <span class="confession-mark print-text" aria-hidden="true"></span>
+                    <span class="paper-value print-text" aria-hidden="true">Выбрать</span>
                 </label>
-                <label class="confession-choice">
+                <label class="confession-choice paper-choice">
                     <span class="confession-label">Исповедь № 03. Мой отец сказал, что все уладит. Я знала, почему она оказалась в больнице. Но позволила всем думать, что проблема была в ней. Грейс знает правду. Я надеялась, что она не очнется и никогда не сможет все рассказать. Кто написал записку?</span>
                     <select name="note-3" required aria-describedby="result-3">
                         <option value="">Выбрать</option>
@@ -45,9 +47,10 @@
                         <option>Клэр</option>
                         <option>Рэйчел</option>
                     </select>
-                    <span class="confession-mark" aria-hidden="true"></span>
+                    <span class="confession-mark print-text" aria-hidden="true"></span>
+                    <span class="paper-value print-text" aria-hidden="true">Выбрать</span>
                 </label>
-                <label class="confession-choice">
+                <label class="confession-choice paper-choice">
                     <span class="confession-label">Исповедь № 04. Когда Грейс рассказала мне правду, я поняла, что молчать больше нельзя. Я найду Эмили и попробую исправить то, что мы позволили сделать с ней. Кто написал записку?</span>
                     <select name="note-4" required aria-describedby="result-4">
                         <option value="">Выбрать</option>
@@ -56,11 +59,14 @@
                         <option>Клэр</option>
                         <option>Рэйчел</option>
                     </select>
-                    <span class="confession-mark" aria-hidden="true"></span>
+                    <span class="confession-mark print-text" aria-hidden="true"></span>
+                    <span class="paper-value print-text" aria-hidden="true">Выбрать</span>
                 </label>
             </div>
             <div class="confession-actions">
-                <button class="btn confession-check" type="submit" aria-haspopup="dialog">Проверить ответы</button>
+                <button class="confession-check" type="submit" aria-haspopup="dialog">
+                    <img src="../img/main/Check_Button.png" width="1774" height="887" alt="Проверить">
+                </button>
                 <span class="confession-label" id="result-1"></span>
                 <span class="confession-label" id="result-2"></span>
                 <span class="confession-label" id="result-3"></span>
@@ -89,6 +95,7 @@
     </dialog>
     <script src="../js/clues.js"></script>
     <script src="../js/visions.js"></script>
-    <script src="../js/confessions.js"></script>
+    <script src="../js/paper-choice.js"></script>
+    <script src="../js/confessions.js?v=4"></script>
 </body>
 </html>

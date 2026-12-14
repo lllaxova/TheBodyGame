@@ -6,14 +6,132 @@
     <meta name="supported-color-schemes" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Личный дневник Терезы — KillCritic</title>
-    <link rel="stylesheet" href="../css/style.css?v=palette-2">
+    <link rel="stylesheet" href="../css/style.css?v=paper-choice-1">
 </head>
 <body class="room-item-page">
     <script src="../js/case-navigation.js"></script>
-    <main class="room-item-content">
-        <a class="room-return" href="../main/sister-teresa-office.html">Вернуться в кабинет</a>
-        <h1>Личный дневник Терезы</h1>
+    <main class="teresa-diary vision-scene" aria-label="Личный дневник Терезы">
+        <img class="room-image" id="diary-page" src="../img/evidence/teresa-diary1.png" width="1005" height="1565" alt="Дневник сестры Терезы. Страница 1">
+        <div class="diary-family" role="group" aria-label="Восстанови семейную связь" hidden>
+            <label class="paper-choice">
+                <select name="grandmother" aria-label="Бабушка"></select>
+                <span class="paper-value print-text" aria-hidden="true">Выбрать имя</span>
+            </label>
+            <label class="paper-choice">
+                <select name="mother" aria-label="Мать"></select>
+                <span class="paper-value print-text" aria-hidden="true">Выбрать имя</span>
+            </label>
+            <label class="paper-choice">
+                <select name="daughter" aria-label="Дочь"></select>
+                <span class="paper-value print-text" aria-hidden="true">Выбрать имя</span>
+            </label>
+            <button type="button" class="vision-button" aria-haspopup="dialog">
+                <img src="../img/main/Check_Button.png" width="1774" height="887" alt="Проверить">
+            </button>
+        </div>
     </main>
+    <nav class="phone-chats diary-pages" aria-label="Страницы дневника">
+        <button type="button" class="phone-arrow" aria-label="Предыдущая страница" aria-controls="diary-page" data-step="-1" hidden>
+            <img src="../img/icons/phone-arrow.svg?v=4" width="30" height="20" alt="">
+        </button>
+        <button type="button" class="phone-arrow" aria-label="Следующая страница" aria-controls="diary-page" data-step="1">
+            <img src="../img/icons/phone-arrow.svg?v=4" width="30" height="20" alt="">
+        </button>
+        <p role="status" hidden></p>
+    </nav>
+    <dialog class="case-home-verdict locked-clue-dialog" id="family-retry" aria-labelledby="retry-title">
+        <h2 id="retry-title">Попробуй еще раз</h2>
+        <form method="dialog">
+            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+        </form>
+    </dialog>
+    <dialog class="vision-dialog" id="family-vision" aria-label="Видение" aria-describedby="family-message">
+        <div class="vision-frame">
+            <div class="vision-message vision-story" id="family-message">
+                <p>Когда-то у Терезы была дочь. Её звали Кэтрин.</p>
+                <p>Тереза воспитывала её в строгости, считая, что знает, какой должна быть её жизнь. Но однажды Кэтрин не выдержала. Она ушла и больше не вернулась.</p>
+                <p>В сентябре 1985 года Тереза поступила в монастырь.</p>
+                <p>Спустя полтора года у Кэтрин родилась дочь.</p>
+                <p>Прошли годы. Эмили поступила в школу, где служила её собственная бабушка. Ни одна из них не знала об этом.</p>
+                <p>Когда Тереза прочитала исповеди и увидела имя матери Эмили в личном деле, она наконец поняла, кого не смогла защитить.</p>
+                <p>Девятнадцать лет она пыталась заслужить прощение. Но теперь сама оказалась неспособна простить.</p>
+            </div>
+            <form method="dialog">
+                <button type="submit" class="icon-button" aria-label="Закрыть видение" autofocus></button>
+            </form>
+        </div>
+    </dialog>
     <script src="../js/clues.js"></script>
+    <script src="../js/visions.js"></script>
+    <script>
+        const page = document.getElementById('diary-page');
+        const family = document.querySelector('.diary-family');
+        const names = ['Тереза Бэннет', 'Клэр Уитмор', 'Кэтрин Бэннет', 'Эмили Морган', 'Шарлотта Эшфорд'];
+        const fields = family.querySelectorAll('select');
+        const answers = {
+            grandmother: 'Тереза Бэннет',
+            mother: 'Кэтрин Бэннет',
+            daughter: 'Эмили Морган'
+        };
+        for (const select of fields) {
+            select.add(new Option('Выбрать имя', ''));
+            for (const name of names) select.add(new Option(name, name));
+        }
+        const check = family.querySelector('.vision-button');
+        const retry = document.getElementById('family-retry');
+        const vision = document.getElementById('family-vision');
+        trackVisionButton(check);
+        check.addEventListener('click', () => {
+            const correct = Array.from(fields).every(field => field.value === answers[field.name]);
+            const dialog = correct ? vision : retry;
+            check.focus({ preventScroll: true });
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        });
+        const controls = document.querySelector('.diary-pages');
+        const [back, forward] = controls.querySelectorAll('button');
+        const notice = controls.querySelector('[role="status"]');
+        const lastPage = 3;
+        let current = 1;
+        let noticeTimer;
+
+        controls.addEventListener('click', async event => {
+            const arrow = event.target.closest('button');
+            if (!arrow || arrow.disabled || arrow.hidden) return;
+            const target = current + Number(arrow.dataset.step);
+            const keyboard = event.detail === 0;
+            const next = new Image();
+            back.disabled = forward.disabled = true;
+            notice.hidden = true;
+            clearTimeout(noticeTimer);
+            try {
+                await new Promise((resolve, reject) => {
+                    next.onload = resolve;
+                    next.onerror = reject;
+                    next.src = `../img/evidence/teresa-diary${target}.png`;
+                });
+                page.src = next.src;
+                page.width = next.naturalWidth;
+                page.height = next.naturalHeight;
+                current = target;
+                family.hidden = current !== lastPage;
+                page.alt = 'Дневник сестры Терезы. Страница ' + current;
+                back.hidden = current === 1;
+                forward.hidden = current === lastPage;
+                window.scrollTo(0, 0);
+            } catch {
+                notice.textContent = 'Страница пока недоступна';
+                notice.hidden = false;
+                noticeTimer = setTimeout(() => { notice.hidden = true; }, 2500);
+            } finally {
+                back.disabled = forward.disabled = false;
+                if (keyboard) {
+                    const visible = back.hidden ? forward : back;
+                    (arrow.hidden ? visible : arrow).focus({ preventScroll: true });
+                }
+            }
+        });
+    </script>
+    <script src="../js/paper-choice.js"></script>
 </body>
 </html>

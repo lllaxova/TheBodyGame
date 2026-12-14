@@ -75,8 +75,10 @@
         box.hidden = false;
     }
 
-    if (fromChapel || (from === 'room' && location.pathname.includes('/evidence/'))) {
-        const id = location.pathname.split('/').pop().replace(/\.html$/, '');
+    const emilyFile = '../characters/emily.html';
+    const isEmilyFile = location.pathname === new URL(emilyFile, location.href).pathname;
+    if (fromChapel || (from === 'room' && (isEmilyFile || location.pathname.includes('/evidence/')))) {
+        const id = isEmilyFile ? 'emily-case-file' : location.pathname.split('/').pop().replace(/\.html$/, '');
 
         history.replaceState({ fromRoom: true, fromChapel: Boolean(fromChapel) }, '', location.pathname + location.hash);
         try {
@@ -92,16 +94,43 @@
     const warning = document.getElementById('locked-clue-dialog');
     if (!warning) return;
 
-    for (const button of document.querySelectorAll('.locked-clue')) {
+    const warningTitle = document.getElementById('locked-clue-title');
+    const defaultWarning = warningTitle.textContent;
+    const finalButton = document.querySelector('.final-clue');
+    const confession = document.getElementById('last-confession');
+    const rows = Array.from(document.querySelectorAll('[data-clue]'));
+
+    function allFound() {
+        return rows.length > 0 && rows.every(row => isFound(row.dataset.clue));
+    }
+
+    for (const button of document.querySelectorAll('.locked-clue, .final-clue')) {
         button.addEventListener('click', () => {
             button.focus({ preventScroll: true });
+            if (button === finalButton && allFound()) {
+                confession.showModal();
+                try {
+                    localStorage.setItem(key('last-confession'), '1');
+                } catch {
+                    console.warn('Не удалось сохранить открытие последней исповеди.');
+                }
+                confession.scrollTop = 0;
+                return;
+            }
+            warningTitle.textContent = button === finalButton
+                ? 'Улика станет доступна после раскрытия остальных улик'
+                : defaultWarning;
             warning.showModal();
         });
     }
 
-    const rows = document.querySelectorAll('[data-clue]');
-
     function refreshClues() {
+        const available = allFound();
+        finalButton.classList.toggle('is-available', available);
+        finalButton.setAttribute('aria-label', available
+            ? 'Открыть последнюю исповедь'
+            : 'Последняя исповедь — улика еще не раскрыта');
+        if (!available && confession.open) confession.close();
         for (const row of rows) {
             const id = row.dataset.clue;
             const found = isFound(id);
@@ -110,7 +139,7 @@
             button.hidden = found;
             if (found && !link) {
                 const action = document.createElement('a');
-                action.href = '../evidence/' + id + '.html';
+                action.href = id === 'emily-case-file' ? emilyFile : '../evidence/' + id + '.html';
                 action.setAttribute('aria-label', button.getAttribute('aria-label').split(' — ')[0]);
                 row.append(action);
             } else if (!found && link) {
