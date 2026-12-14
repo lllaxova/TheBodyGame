@@ -2,24 +2,35 @@ function trackVisionButton(button) {
     const scene = button.closest('.vision-scene');
     const image = scene?.querySelector(':scope > picture > img, :scope > img');
     if (!image) throw new Error('Для кнопки видения нужна сцена с изображением.');
+    const header = document.querySelector('.case-header');
+    const visibleArea = window.visualViewport;
 
     function updatePosition() {
         const bounds = image.getBoundingClientRect();
         const frame = scene.getBoundingClientRect();
         const viewport = document.documentElement;
         const bottomInset = parseFloat(getComputedStyle(document.body).paddingBottom);
-        // Положение от начала страницы учитывает шапку и не меняется при прокрутке.
-        const fits = bounds.height > 0 && bounds.height <= frame.height
-            && bounds.width <= frame.width && bounds.left >= 0 && bounds.right <= viewport.clientWidth
-            && bounds.top + window.scrollY >= 0
-            && bounds.bottom + window.scrollY + bottomInset <= viewport.clientHeight;
+        const height = visibleArea?.height ?? viewport.clientHeight;
+        // clientWidth округлен до целых CSS-пикселей, а границы PNG могут быть дробными.
+        const tolerance = 0.5;
+        const clipped = bounds.height > frame.height + tolerance
+            || bounds.width > frame.width + tolerance
+            || bounds.left < -tolerance
+            || bounds.right > viewport.clientWidth + tolerance;
+        // Считаем от начала страницы, чтобы прокрутка не меняла режим кнопки.
+        const top = bounds.top + window.scrollY;
+        const fits = bounds.height > 0 && !clipped && top >= -tolerance
+            && top + bounds.height + bottomInset <= height + tolerance;
         button.classList.toggle('on-scene', fits);
         if (fits) button.style.setProperty('--vision-image-height', bounds.height + 'px');
     }
 
     const observer = new ResizeObserver(updatePosition);
     for (const element of [document.body, scene, image]) observer.observe(element);
+    if (header) observer.observe(header);
     window.addEventListener('resize', updatePosition);
+    window.addEventListener('pageshow', updatePosition);
+    visibleArea?.addEventListener('resize', updatePosition);
     image.addEventListener('load', updatePosition);
     updatePosition();
 }

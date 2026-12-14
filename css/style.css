@@ -17,10 +17,69 @@
     unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
+@font-face {
+    font-family: "PT Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/pt-serif/latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "PT Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/pt-serif/cyrillic-400-normal.woff2") format("woff2");
+    unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "PT Serif";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/pt-serif/latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "PT Serif";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/pt-serif/cyrillic-700-normal.woff2") format("woff2");
+    unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "PT Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/pt-serif/latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "PT Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/pt-serif/cyrillic-400-italic.woff2") format("woff2");
+    unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Все страницы сохраняют авторскую палитру при светлой и темной теме.
+   В head оставляем оба метатега color-scheme и supported-color-schemes со значением light.
+   Проверяем цвета по снимкам экрана при принудительном затемнении браузера.
+   Для темных надписей поверх светлых изображений используем .print-text. */
 :root {
+    --file-ink: #24150F;
+    --file-heading: #650F12;
+    --file-rule: rgb(101 15 18 / 50%);
     --font-story: "Cormorant Garamond", Georgia, serif;
-    color-scheme: dark;
-    --background: #070707;
+    color-scheme: only light;
+    --background: #000000;
+    background-color: var(--background);
     --panel: #111111;
     --color-text: #F0D8BC;
     --color-selection: #8C2030;
@@ -30,6 +89,10 @@
     --accent: #c62828;
     --accent-text: #f06565;
     --gutter: clamp(18px, 5vw, 96px);
+}
+
+html {
+    color-scheme: only light;
 }
 
 * {
@@ -134,10 +197,6 @@ a {
     .button:hover {
         border-color: var(--color-text);
     }
-}
-
-.start-page {
-    background: #000;
 }
 
 .start-scene {
@@ -439,12 +498,6 @@ a {
     --color-focus: #f478c8;
 }
 
-.room-page,
-.room-item-page {
-    background: var(--color-bg);
-    color: var(--color-text);
-}
-
 .room-view {
     position: relative;
     width: 100%;
@@ -466,10 +519,6 @@ a {
 :root {
     --phone-display: #edb6ca;
     --phone-ink: #241a20;
-}
-
-:root:has(.phone-scene) {
-    color-scheme: only dark;
 }
 
 .phone-scene {
@@ -712,8 +761,6 @@ a {
     place-items: center;
     align-content: start;
     min-height: var(--home-viewport-height);
-    color: var(--color-text);
-    background: var(--color-bg);
 }
 
 @supports (height: 100dvh) {
@@ -878,11 +925,181 @@ a {
     position: relative;
 }
 
+.witness-profile,
 .sealed-letter,
 .claries-diary,
 .duty-log {
     max-width: 640px;
     margin-inline: auto;
+}
+
+/* Личные дела свидетелей */
+.student-file {
+    position: relative;
+    container-type: inline-size;
+    max-width: 860px;
+    color: var(--file-ink);
+    font-family: "PT Serif", Georgia, serif;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.student-details,
+.file-section {
+    position: absolute;
+    margin: 0;
+    font-size: 3cqw;
+    text-align: left;
+}
+
+.student-details {
+    top: 17%;
+    left: 45.5%;
+    right: 8%;
+}
+
+.student-details > div {
+    padding-block: .25cqw;
+}
+
+.student-details > div + div {
+    border-top: .1cqw solid var(--file-rule);
+}
+
+.student-details dt,
+.student-details dd {
+    display: inline;
+    margin: 0;
+}
+
+.student-details dt {
+    color: var(--file-heading);
+    font-weight: 700;
+}
+
+.file-section {
+    left: 9.5%;
+    right: 9%;
+}
+
+.file-assessment {
+    top: 49%;
+}
+
+.file-testimony {
+    top: 65.5%;
+}
+
+.file-section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6cqw;
+    margin-bottom: 1.2cqw;
+    color: var(--file-heading);
+    font: 700 4.2cqw/1.2 "PT Serif", Georgia, serif;
+    text-align: center;
+}
+
+.file-section h2::before,
+.file-section h2::after {
+    content: "";
+    flex: 1;
+    height: .1cqw;
+    background: var(--file-rule);
+}
+
+.file-section p {
+    max-width: none;
+}
+
+.file-testimony blockquote {
+    margin: 0;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.file-testimony p + p {
+    margin-top: .6cqw;
+}
+
+.file-beside-seal {
+    width: 80%;
+    text-wrap: balance;
+}
+
+.file-notes {
+    position: absolute;
+    inset: 49% 9% auto 9.5%;
+    display: grid;
+    gap: 1.4cqw;
+}
+
+.file-notes .file-section {
+    position: static;
+    font-size: 2.8cqw;
+}
+
+.file-notes h2 {
+    margin-bottom: .6cqw;
+}
+
+.file-notes-compact {
+    gap: 1cqw;
+}
+
+.file-notes-compact .file-section {
+    font-size: 2.6cqw;
+}
+
+.file-notes-staff {
+    inset: 48.5% 8% auto 8.5%;
+    gap: .6cqw;
+}
+
+.file-notes-staff .file-section {
+    font-size: 2.4cqw;
+    line-height: 1.3;
+}
+
+.file-notes-staff h2 {
+    font-size: 3.6cqw;
+    margin-bottom: .3cqw;
+}
+
+.file-notes-staff blockquote {
+    line-height: 1.35;
+}
+
+.file-notes-staff .file-testimony p + p {
+    margin-top: .2cqw;
+}
+
+/* Некоторые мобильные браузеры осветляют текст даже при only light.
+   Класс .print-text ставим на сам текст без собственного фона.
+   Для другого оттенка задаем --print-color из палитры проекта. */
+.print-text {
+    color: var(--print-color, var(--file-ink));
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    @media screen and (forced-colors: none) {
+        .student-details dt,
+        .file-section h2 {
+            --print-color: var(--file-heading);
+        }
+
+        .print-text,
+        .student-details :is(dt, dd),
+        .file-section :is(h2, p) {
+            --ink: var(--print-color, var(--file-ink));
+            background-image: linear-gradient(var(--ink), var(--ink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
 }
 
 .sealed-letter {
@@ -943,7 +1160,7 @@ a {
     overscroll-behavior: contain;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     border: 0;
-    background: var(--color-bg);
+    background: var(--background);
     color: var(--color-text);
     text-align: center;
 }
@@ -1162,31 +1379,31 @@ a {
     }
 
     .map-room-link {
-        left: 33%;
-        top: 63.2%;
-        width: 26%;
-        height: 5.6%;
+        left: 35.5%;
+        top: 71.5%;
+        width: 24%;
+        height: 6.5%;
     }
 
     .map-chapel-link {
-        left: 65.5%;
-        top: 22.4%;
-        width: 23%;
-        height: 5.5%;
+        left: 63%;
+        top: 35%;
+        width: 22.5%;
+        height: 6.5%;
     }
 
     .map-office-link {
-        left: 5.4%;
-        top: 53.8%;
-        width: 26.4%;
-        height: 7%;
+        left: 10.5%;
+        top: 62.3%;
+        width: 24.5%;
+        height: 8%;
     }
 
     .witness-portraits {
-        inset: 7.6% 7.5% 8.1%;
+        inset: 13% 15% 10.5% 14.5%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(3, minmax(0, 1fr));
-        gap: 1% 2%;
+        gap: .6% 5%;
     }
 
     .witness-portrait:nth-child(5) {
