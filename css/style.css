@@ -1546,6 +1546,78 @@ a {
 }
 
 /* Исповеди */
+.final-scene {
+    max-width: 860px;
+}
+
+.final-story {
+    position: absolute;
+    inset: 39.5% 8% 28.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .22em;
+    color: var(--color-text);
+    text-align: center;
+    text-wrap: balance;
+    font: italic 500 3.15cqw/1.1 var(--font-story);
+}
+
+.final-test {
+    container-type: inline-size;
+    max-width: 860px;
+    margin-inline: auto;
+    --vision-y: 87%;
+    --vision-button-width: 45%;
+}
+
+/* Четыре строки на каждый вопрос, координаты относительно листа 1005 × 1565. */
+.final-test fieldset {
+    position: absolute;
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    width: 65%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.final-test fieldset:nth-of-type(1) { left: 17.76%; top: 16.97%; height: 8.52%; }
+.final-test fieldset:nth-of-type(2) { left: 17.8%; top: 29.63%; height: 8.56%; }
+.final-test fieldset:nth-of-type(3) { left: 17.97%; top: 42.44%; height: 8.52%; }
+.final-test fieldset:nth-of-type(4) { left: 18.37%; top: 55.52%; height: 8.78%; }
+.final-test fieldset:nth-of-type(5) { left: 18.27%; top: 69.1%; height: 8.62%; }
+
+.final-test input {
+    appearance: none;
+    display: grid;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    scroll-margin-block: 25vh;
+}
+
+.final-test input:checked::before {
+    content: "";
+    width: 1.8cqw;
+    aspect-ratio: 1;
+    margin-left: 1.1cqw;
+    border-radius: 50%;
+    background: var(--file-heading);
+}
+
+.final-test input:focus-visible {
+    outline: 2px solid var(--file-heading);
+    outline-offset: 0;
+}
+
 .confessions {
     max-width: 720px;
 }

@@ -2,18 +2,21 @@
     const script = document.currentScript;
     const root = new URL('../', script.src);
     const page = location.pathname.slice(root.pathname.length);
-    const finalPage = 'main/final.html';
-    function canSolve() {
+    const finalPage = 'main/final-test.html';
+    const ending = 'main/final.html';
+    function hasProgress(id) {
         try {
-            return localStorage.getItem('killcritic.clue.last-confession') === '1';
+            return localStorage.getItem('killcritic.clue.' + id) === '1';
         } catch {
             return false;
         }
     }
 
-    if (page === finalPage) {
+    const canSolve = () => hasProgress('last-confession');
+    if (page === finalPage || page === ending) {
         const checkAccess = () => {
             if (!canSolve()) location.replace(new URL('main/clues.html', root));
+            else if (page === ending && !hasProgress('final-test')) location.replace(new URL(finalPage, root));
         };
         checkAccess();
         window.addEventListener('pageshow', checkAccess);
@@ -34,7 +37,7 @@
     }
 
     function currentSection() {
-        if (page === finalPage) return finalPage;
+        if (page === finalPage || page === ending) return finalPage;
         if (sections.some(([path]) => path === page)) return page;
         if (document.body.classList.contains('room-page') || page === 'evidence/confession-box.html') {
             return 'main/map.html';
@@ -72,7 +75,7 @@
     const finalLink = document.createElement('a');
     finalLink.href = new URL(finalPage, root);
     finalLink.textContent = solve.textContent;
-    if (page === finalPage) finalLink.setAttribute('aria-current', 'page');
+    if (activeSection === finalPage) finalLink.setAttribute('aria-current', page === ending ? 'location' : 'page');
     solve.setAttribute('aria-haspopup', 'dialog');
     for (const [path, title] of sections) {
         const link = document.createElement('a');
