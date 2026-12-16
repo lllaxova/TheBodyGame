@@ -7,13 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Исповеди — KillCritic</title>
     <link rel="stylesheet" href="../css/style.css?v=paper-choice-1">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="case-home">
     <script src="../js/case-navigation.js"></script>
     <main class="case-home-layout confessions" id="confession-box" hidden>
         <form id="confession-quiz" aria-label="Определите, кому принадлежит каждая исповедь" novalidate>
             <div class="case-home-scene confessions-scene">
-                <img src="../img/evidence/Confessions_Mobile.png?v=3" width="1006" height="1564" alt="Четыре анонимные исповеди учениц. Записки расположены сверху вниз.">
+                <img fetchpriority="high" src="../img/evidence/confessions-mobile.webp?v=3" width="1006" height="1564" alt="Четыре анонимные исповеди учениц. Записки расположены сверху вниз.">
                 <label class="confession-choice paper-choice">
                     <span class="confession-label">Исповедь № 01. Я знала, что они издеваются над Эмили. Иногда пыталась ее защитить. Но когда она попросила меня рассказать все преподавателям, я испугалась. Я сохранила ее письмо. Кто написал записку?</span>
                     <select name="note-1" required aria-describedby="result-1">
@@ -65,7 +66,7 @@
             </div>
             <div class="confession-actions">
                 <button class="confession-check" type="submit" aria-haspopup="dialog">
-                    <img src="../img/main/Check_Button.png" width="1774" height="887" alt="Проверить">
+                    <img src="../img/main/check-button.webp" width="1774" height="887" alt="Проверить">
                 </button>
                 <span class="confession-label" id="result-1"></span>
                 <span class="confession-label" id="result-2"></span>
@@ -74,10 +75,15 @@
             </div>
         </form>
     </main>
-    <dialog class="case-home-verdict locked-clue-dialog" id="confession-retry" aria-labelledby="retry-title">
-        <h2 id="retry-title">Попробуй еще раз</h2>
+    <dialog class="warning-dialog" id="confession-retry" aria-labelledby="retry-title">
+        <div class="warning-copy">
+            <h2 class="print-text" id="retry-title">Попробуй еще раз</h2>
+        </div>
+        <form class="warning-actions" method="dialog">
+            <button type="submit" autofocus>Закрыть</button>
+        </form>
         <form method="dialog">
-            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+            <button class="warning-close" type="submit" aria-label="Закрыть"></button>
         </form>
     </dialog>
     <dialog class="vision-dialog" id="confession-vision" aria-label="Видение" aria-describedby="confession-message">

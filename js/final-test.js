@@ -1,7 +1,7 @@
 (() => {
     const quiz = document.querySelector('.final-test');
     const check = quiz.querySelector('button');
-    const retry = document.querySelector('.locked-clue-dialog');
+    const retry = document.getElementById('final-retry');
     const questions = [
         ['Кто напал на Клэр?', ['Аня', 'Грейс', 'Рэйчел', 'Сестра Тереза'], 3],
         ['Кто рассылал анонимные письма?', ['Эмили', 'Рэйчел', 'Грейс', 'Сестра Тереза'], 4],
@@ -40,6 +40,7 @@
             return;
         }
         localStorage.setItem('killcritic.clue.final-test', '1');
-        location.assign('final.html');
+        if (window.gameLoading) window.gameLoading.goTo('final.html');
+        else location.assign('final.html');
     });
 })();

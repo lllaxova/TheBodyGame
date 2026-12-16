@@ -21,7 +21,8 @@
 
         function enterGame() {
             dialog.close();
-            location.assign(start.href);
+            if (window.gameLoading) window.gameLoading.goTo(start.href);
+            else location.assign(start.href);
         }
 
         document.getElementById('continue-game').addEventListener('click', enterGame);
@@ -39,8 +40,16 @@
 
     const from = new URLSearchParams(location.search).get('from');
 
-    for (const room of document.querySelectorAll('.map-scene .room-hotspot')) {
+    for (const room of document.querySelectorAll('.map-scene a.room-hotspot')) {
         room.search = '?from=map';
+    }
+
+    const locationWarning = document.getElementById('location-warning');
+    for (const button of document.querySelectorAll('.map-locked')) {
+        button.addEventListener('click', () => {
+            button.focus({ preventScroll: true });
+            locationWarning.showModal();
+        });
     }
 
     if (from === 'map') {
@@ -111,10 +120,14 @@
                 confession.showModal();
                 try {
                     localStorage.setItem(key('last-confession'), '1');
+                    refreshClues();
                 } catch {
                     console.warn('Не удалось сохранить открытие последней исповеди.');
                 }
-                confession.scrollTop = 0;
+                const story = document.getElementById('confession-story');
+                story.scrollTop = 0;
+                const offset = Math.max(0, (confession.clientHeight - story.offsetHeight) / 2);
+                confession.scrollTop = story.offsetTop - offset;
                 return;
             }
             warningTitle.textContent = button === finalButton
@@ -126,10 +139,12 @@
 
     function refreshClues() {
         const available = allFound();
-        finalButton.classList.toggle('is-available', available);
-        finalButton.setAttribute('aria-label', available
-            ? 'Открыть последнюю исповедь'
-            : 'Последняя исповедь — улика еще не раскрыта');
+        const viewed = available && isFound('last-confession');
+        finalButton.classList.toggle('is-viewed', viewed);
+        let label = 'Последняя исповедь — улика еще не раскрыта';
+        if (available) label = 'Открыть последнюю исповедь';
+        if (viewed) label = 'Последняя исповедь — просмотрено, открыть снова';
+        finalButton.setAttribute('aria-label', label);
         if (!available && confession.open) confession.close();
         for (const row of rows) {
             const id = row.dataset.clue;

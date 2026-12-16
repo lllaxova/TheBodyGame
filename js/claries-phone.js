@@ -7,22 +7,22 @@ const chatNav = document.querySelector('.phone-chats');
 const caseMenu = document.getElementById('case-navigation');
 const chats = [
     {
-        image: 'claries-phone2.png',
+        image: 'claries-phone2.webp',
         title: 'Переписка с Грейс',
         text: 'Грейс: «Я сохранила письмо Эмили. Она отдала его мне перед тем, как уехать». Клэр: «Почему ты никому не рассказала?» Грейс: «Она просила меня молчать. После всего, что произошло, она просто хотела, чтобы ее оставили в покое. Но теперь я думаю, что молчать было неправильно».'
     },
     {
-        image: 'claries-phone3.png',
+        image: 'claries-phone3.webp',
         title: 'Переписка с Эмили',
         text: 'Клэр: «Грейс рассказала мне, что с тобой случилось. Ты готова поговорить об этом?» Эмили: «Я пыталась рассказать еще тогда. Никто мне не поверил. Рэйчел сказала, что я все придумала. Остальные подтвердили ее слова». Клэр: «Если ты разрешишь, я попробую добиться, чтобы твою жалобу рассмотрели снова». Эмили: «Да. Я больше не хочу молчать».'
     },
     {
-        image: 'claries-phone4.png',
+        image: 'claries-phone4.webp',
         title: 'Переписка с Рэйчел',
         text: 'Клэр: «Я разговаривала с Эмили. Теперь я знаю, что произошло». Рэйчел: «Что тебе от меня нужно?» Клэр: «Встретимся сегодня в часовне. В 19:00. Я хочу услышать твою версию, прежде чем расскажу остальным». Рэйчел: «Хорошо. Я приду».'
     },
     {
-        image: 'claries-phone5.png',
+        image: 'claries-phone5.webp',
         title: 'Фотография на телефоне Клэр',
         text: 'Две девушки улыбаются, обнявшись.',
         hasVision: true
@@ -44,7 +44,7 @@ function unlockPhone() {
 
     phonePin.readOnly = true;
     phonePin.blur();
-    phoneStatus.textContent = 'Загрузка…';
+    phoneStatus.textContent = '';
     showChat(0);
 }
 
@@ -53,7 +53,9 @@ function showChat(index) {
     const nextScreen = new Image(1044, 1507);
     pendingImage = nextScreen;
     pendingChat = index;
+    const finish = window.gameLoading?.begin();
     nextScreen.onload = () => {
+        finish?.();
         if (pendingImage !== nextScreen) return;
         const unlocking = !phoneLock.hidden;
         currentChat = index;
@@ -71,6 +73,7 @@ function showChat(index) {
         }
     };
     nextScreen.onerror = () => {
+        finish?.();
         if (pendingImage !== nextScreen) return;
         pendingChat = currentChat;
         phoneStatus.classList.remove('chat-announcement');

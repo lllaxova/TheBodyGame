@@ -28,6 +28,7 @@
         ['main/witnesses.html', 'Свидетели'],
         ['main/clues.html', 'Улики']
     ];
+    const printedSectionCount = sections.length;
     if (document.body.matches('.archive-page, .timeline-page, .desktop-page')) {
         sections.push(
             ['main/about.html', 'О деле'],
@@ -56,35 +57,54 @@
             <img width="924" height="126" alt="The Last Confession">
             <button type="button" class="case-back" aria-label="Назад"><span aria-hidden="true">←</span></button>
             <button type="button" class="case-menu-toggle" aria-label="Меню" aria-controls="case-navigation" aria-expanded="false"></button>
+        </div>
+        <div class="case-menu-window">
             <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования" hidden>
-                <button type="button" class="case-home-solve">Раскрыть преступление</button>
+                <div class="case-menu-sheet">
+                    <img width="1086" height="1448" alt="">
+                    <button type="button" class="case-home-solve"><span class="print-text">Раскрыть преступление</span></button>
+                </div>
             </nav>
         </div>
-        <dialog class="case-home-verdict" aria-labelledby="verdict-title">
-            <h2 id="verdict-title">Раскрыть преступление</h2>
-            <p>Вы еще не готовы раскрыть преступление, найдите все улики</p>
+        <dialog class="warning-dialog" aria-labelledby="verdict-message">
+            <div class="warning-copy">
+                <p class="print-text" id="verdict-message">Вы еще не готовы раскрыть преступление, найдите все улики</p>
+            </div>
+            <form class="warning-actions" method="dialog">
+                <button type="submit" autofocus>Закрыть</button>
+            </form>
             <form method="dialog">
-                <button type="submit" class="case-home-solve">Закрыть</button>
+                <button class="warning-close" type="submit" aria-label="Закрыть"></button>
             </form>
         </dialog>`;
-    header.querySelector('img').src = new URL('img/main/Top.png', root);
+    header.querySelector('img').src = new URL('img/main/top.webp', root);
     const toggle = header.querySelector('.case-menu-toggle');
     const menu = header.querySelector('nav');
+    const sheet = menu.querySelector('.case-menu-sheet');
+    const artwork = sheet.querySelector('img');
+    artwork.addEventListener('load', () => sheet.classList.add('is-ready'));
     const verdict = header.querySelector('dialog');
     const solve = menu.querySelector('button');
     const finalLink = document.createElement('a');
     finalLink.href = new URL(finalPage, root);
-    finalLink.textContent = solve.textContent;
+    finalLink.append(solve.firstElementChild.cloneNode(true));
     if (activeSection === finalPage) finalLink.setAttribute('aria-current', page === ending ? 'location' : 'page');
     solve.setAttribute('aria-haspopup', 'dialog');
-    for (const [path, title] of sections) {
+    for (const [index, [path, title]] of sections.entries()) {
         const link = document.createElement('a');
         link.href = new URL(path, root);
-        link.textContent = title;
+        const label = document.createElement('span');
+        label.className = 'print-text';
+        label.textContent = title;
+        link.append(label);
         if (path === activeSection) {
             link.setAttribute('aria-current', path === page ? 'page' : 'location');
         }
-        menu.insertBefore(link, solve);
+        if (index >= printedSectionCount) {
+            menu.append(link);
+        } else {
+            sheet.insertBefore(link, solve);
+        }
     }
     script.replaceWith(header);
 
@@ -96,16 +116,20 @@
         if (fromGame) {
             history.back();
         } else {
-            location.replace(new URL(page === 'main/main.html' ? 'index.html' : 'main/main.html', root));
+            const fallback = new URL(page === 'main/main.html' ? 'index.html' : 'main/main.html', root);
+            if (window.gameLoading) window.gameLoading.goTo(fallback, true);
+            else location.replace(fallback);
         }
     });
 
     function setMenu(open) {
         if (open) {
+            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.webp?v=4', root);
             const action = canSolve() ? finalLink : solve;
-            if (action !== menu.lastElementChild) menu.lastElementChild.replaceWith(action);
+            if (action !== sheet.lastElementChild) sheet.lastElementChild.replaceWith(action);
         }
         menu.hidden = !open;
+        if (open) menu.scrollTop = 0;
         toggle.setAttribute('aria-expanded', String(open));
     }
 
@@ -125,7 +149,8 @@
     window.addEventListener('pagehide', () => setMenu(false));
     solve.addEventListener('click', () => {
         if (canSolve()) {
-            location.assign(finalLink.href);
+            if (window.gameLoading) window.gameLoading.goTo(finalLink.href);
+            else location.assign(finalLink.href);
             return;
         }
         setMenu(false);

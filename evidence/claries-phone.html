@@ -7,11 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Телефон Клэр — KillCritic</title>
     <link rel="stylesheet" href="../css/style.css?v=palette-2">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="room-item-page">
     <script src="../js/case-navigation.js"></script>
     <main class="phone-scene vision-scene" aria-label="Телефон Клэр">
-        <img class="room-image" id="phone-screen" src="../img/evidence/claries-phone1.png" width="1044" height="1507" alt="Розовый телефон Клэр. Экран заблокирован.">
+        <img fetchpriority="high" class="room-image" id="phone-screen" src="../img/evidence/claries-phone1.webp" width="1044" height="1507" alt="Розовый телефон Клэр. Экран заблокирован.">
         <form class="phone-lock" id="phone-lock" autocomplete="off">
             <label class="phone-pin" for="phone-pin">
                 <span>Введите PIN-код из четырех цифр</span>
@@ -22,7 +23,7 @@
         <div class="phone-status" id="phone-status" role="status"></div>
         <button type="button" class="vision-button" data-vision="phone-vision" aria-haspopup="dialog" hidden>
             <img class="phone-vision-base" src="../img/icons/phone-vision-base.svg?v=5" width="100" height="50" alt="">
-            <img src="../img/main/Vision_Button.png" width="1774" height="887" alt="Видение">
+            <img src="../img/main/vision-button.webp" width="1774" height="887" alt="Видение">
         </button>
     </main>
     <nav class="phone-chats" aria-label="Содержимое телефона Клэр" hidden>

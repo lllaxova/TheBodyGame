@@ -7,21 +7,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Раскрой дело — KillCritic</title>
     <link rel="stylesheet" href="../css/style.css?v=final-test">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="room-item-page">
     <script src="../js/case-navigation.js?v=final-test"></script>
     <main>
         <form class="final-test vision-scene" aria-label="Раскрой дело">
-            <img class="room-image" src="../img/main/final-test.png" width="1005" height="1565" alt="">
+            <img fetchpriority="high" class="room-image" src="../img/main/final-test.webp" width="1005" height="1565" alt="">
             <button type="submit" class="vision-button" aria-haspopup="dialog">
-                <img src="../img/main/Check_Button.png" width="1774" height="887" alt="Проверить">
+                <img src="../img/main/check-button.webp" width="1774" height="887" alt="Проверить">
             </button>
         </form>
     </main>
-    <dialog class="case-home-verdict locked-clue-dialog" aria-labelledby="retry-title">
-        <h2 id="retry-title">Попробуй еще раз</h2>
+    <dialog class="warning-dialog" id="final-retry" aria-labelledby="retry-title">
+        <div class="warning-copy">
+            <h2 class="print-text" id="retry-title">Попробуй еще раз</h2>
+        </div>
+        <form class="warning-actions" method="dialog">
+            <button type="submit" autofocus>Закрыть</button>
+        </form>
         <form method="dialog">
-            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+            <button class="warning-close" type="submit" aria-label="Закрыть"></button>
         </form>
     </dialog>
     <script src="../js/visions.js"></script>

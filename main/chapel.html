@@ -6,15 +6,16 @@
     <meta name="supported-color-schemes" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Часовня — KillCritic</title>
-    <link rel="stylesheet" href="../css/style.css?v=palette-2">
+    <link rel="stylesheet" href="../css/style.css?v=rooms-2">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="room-page">
     <script src="../js/case-navigation.js"></script>
     <main class="room-view" aria-label="Часовня">
         <div class="room-frame">
             <picture>
-                <source media="(orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 767px)" srcset="../img/evidence/Chapel_Mobile.png" width="941" height="1672">
-                <img class="room-image" src="../img/evidence/Chapel.png" width="1672" height="941" alt="В часовне на столе лежат письмо в запечатанном конверте и журнал дежурств. За конвертом стоит ящик с исповедями.">
+                <source media="(orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 767px)" srcset="../img/evidence/chapel-mobile.webp?v=2" width="1006" height="1564">
+                <img fetchpriority="high" class="room-image" src="../img/evidence/chapel.webp" width="1672" height="941" alt="В часовне на столе лежат письмо в запечатанном конверте и журнал дежурств. За конвертом стоит ящик с исповедями.">
             </picture>
             <a class="room-hotspot chapel-letter" href="../evidence/sealed-letter.html" aria-label="Письмо в конверте"></a>
             <a class="room-hotspot chapel-box" href="../evidence/confession-box.html?from=chapel" aria-label="Ящик с исповедями"></a>

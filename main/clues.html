@@ -6,13 +6,14 @@
     <meta name="supported-color-schemes" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Улики — KillCritic</title>
-    <link rel="stylesheet" href="../css/style.css?v=last-confession">
+    <link rel="stylesheet" href="../css/style.css?v=clue-board-2">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="case-home clues-page">
     <script src="../js/case-navigation.js"></script>
     <main class="case-home-layout">
         <div class="case-home-scene clues-scene">
-            <img src="../img/evidence/Evidence_Mobile.png" width="942" height="1670" alt="Улики">
+            <img fetchpriority="high" src="../img/evidence/evidence-mobile.webp?v=2" width="1005" height="1565" alt="Улики">
             <span class="clue-row" data-clue="claries-diary"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Дневник Клэр — улика еще не раскрыта"></button></span>
             <span class="clue-row" data-clue="claries-phone"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Телефон Клэр — улика еще не раскрыта"></button></span>
             <span class="clue-row" data-clue="teresa-diary"><button type="button" class="locked-clue" aria-haspopup="dialog" aria-label="Дневник сестры Терезы — улика еще не раскрыта"></button></span>
@@ -23,24 +24,27 @@
             <span class="clue-row"><button type="button" class="final-clue" aria-haspopup="dialog" aria-label="Последняя исповедь — улика еще не раскрыта"></button></span>
         </div>
     </main>
-    <dialog class="case-home-verdict locked-clue-dialog" id="locked-clue-dialog" aria-labelledby="locked-clue-title">
-        <h2 id="locked-clue-title">Улика еще не раскрыта</h2>
+    <dialog class="warning-dialog" id="locked-clue-dialog" aria-labelledby="locked-clue-title">
+        <div class="warning-copy">
+            <p class="print-text" id="locked-clue-title">Улика еще не раскрыта</p>
+        </div>
+        <form class="warning-actions" method="dialog">
+            <button type="submit" autofocus>Закрыть</button>
+        </form>
         <form method="dialog">
-            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+            <button class="warning-close" type="submit" aria-label="Закрыть"></button>
         </form>
     </dialog>
     <dialog class="vision-dialog" id="last-confession" aria-labelledby="confession-title" aria-describedby="confession-story">
         <div class="vision-frame">
             <div class="vision-message vision-story" id="confession-story">
                 <h2 id="confession-title" lang="en">The Last Confession</h2>
-                <p>Много лет назад я потеряла дочь. Мне казалось, что строгость — это проявление любви. Я ошибалась.</p>
-                <p>Когда я увидела её имя в личном деле Эмили, я долго не могла поверить своим глазам.</p>
-                <p>Моя внучка нуждалась в помощи, а я ничего не замечала.</p>
-                <p>Это я читала их исповеди. Это я отправляла письма. Я хотела, чтобы каждая из них почувствовала хотя бы часть того, что чувствовала Эмили.</p>
-                <p>Я называла это справедливостью. Теперь понимаю, что это была месть.</p>
-                <p>Ещё одну девушку увезли в больницу. Я не причинила ей вреда собственными руками. Но могу ли я считать себя невиновной?</p>
-                <p>Я требовала покаяния от каждой из них. Но сама так и не научилась каяться.</p>
-                <p>Сестра Тереза</p>
+<p>Много лет назад я потеряла дочь. Мне казалось, что строгость — это проявление любви. Я ошибалась. Увидев её имя в личном деле Эмили, я не могла поверить... Все эти годы я не знала о существовании внучки.</p>
+<p>Из исповедей я узнала, как ученицы издевались над Эмили, унижали её, портили её вещи. Когда она просила о помощи, одни лгали, другие молчали. Даже после её госпитализации никто не понёс наказания.</p>
+<p>Моя внучка страдала совсем рядом, а я ничего не замечала.</p>
+<p>Это я читала их исповеди. Это я отправляла письма. Я хотела, чтобы они испытали хотя бы часть её боли. Я называла это справедливостью. Теперь понимаю, что это была месть.</p>
+<p>Ещё одну девушку увезли в больницу. Я не причинила Клэр вреда собственными руками. Но могу ли я считать себя невиновной?</p>
+<p>Сестра Тереза</p>
             </div>
             <form method="dialog">
                 <button type="submit" class="icon-button" aria-label="Закрыть видение" autofocus></button>
@@ -48,6 +52,6 @@
         </div>
     </dialog>
     <script src="../js/visions.js"></script>
-    <script src="../js/clues.js?v=last-confession-2"></script>
+    <script src="../js/clues.js?v=last-confession-3"></script>
 </body>
 </html>

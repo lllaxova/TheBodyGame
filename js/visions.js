@@ -42,11 +42,27 @@ for (const trigger of document.querySelectorAll('[data-vision]')) {
         throw new Error('Не найдено окно видения: ' + trigger.dataset.vision);
     }
 
+    const warning = trigger.dataset.warning && document.getElementById(trigger.dataset.warning);
+    function openVision() {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+    }
+
+    warning?.addEventListener('submit', event => {
+        if (event.submitter?.value !== 'yes') return;
+        event.preventDefault();
+        warning.close();
+        openVision();
+    });
+
     if (trigger.classList.contains('vision-button')) trackVisionButton(trigger);
     trigger.addEventListener('click', () => {
         trigger.focus({ preventScroll: true });
-        dialog.showModal();
-        dialog.scrollTop = 0;
+        if (warning) {
+            warning.showModal();
+        } else {
+            openVision();
+        }
     });
 }
 

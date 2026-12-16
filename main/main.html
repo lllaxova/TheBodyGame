@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Главная — KillCritic</title>
     <link rel="stylesheet" href="../css/style.css?v=palette-2">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="case-home">
     <script src="../js/case-navigation.js"></script>
@@ -14,27 +15,36 @@
         <div class="case-scene-window">
             <div class="case-home-scene intro-scene vision-scene">
                 <picture>
-                    <source media="(pointer: coarse), (max-width: 767px)" srcset="../img/main/Main_Mobile.png" width="1006" height="1564">
-                    <img src="../img/main/Main.png" width="1672" height="941" alt="The Last Confession">
+                    <source media="(pointer: coarse), (max-width: 767px)" srcset="../img/main/main-mobile.webp" width="1006" height="1564">
+                    <img fetchpriority="high" src="../img/main/main.webp" width="1672" height="941" alt="The Last Confession">
                 </picture>
-                <p class="intro-story">Ты думала, что знаешь всю правду? В школе объявляют Неделю покаяния. Ученицы доверяют бумаге свои самые страшные тайны. Но кто-то превращает их признания в оружие.</p>
-                <button type="button" class="vision-button" data-vision="intro-vision" aria-haspopup="dialog">
-                    <img src="../img/main/Vision_Button.png" width="1774" height="887" alt="Видение">
+                <p class="intro-story">Ты думаешь, что знаешь всю правду?   В школе объявляют Неделю покаяния. Ученицы доверяют бумаге свои самые страшные тайны, но кто-то превращает их признания в оружие.</p>
+                <button type="button" class="vision-button" data-vision="intro-vision" data-warning="spoiler-warning" aria-haspopup="dialog">
+                    <img src="../img/main/vision-button.webp" width="1774" height="887" alt="Видение">
                 </button>
             </div>
         </div>
     </main>
+    <dialog class="warning-dialog" id="spoiler-warning" aria-labelledby="spoiler-question">
+        <div class="warning-copy">
+            <p class="print-text" id="spoiler-question">В игре могут быть спойлеры к сериалу The body! Хотите продолжить?</p>
+        </div>
+        <form class="warning-actions" method="dialog">
+            <button type="submit" value="yes">Да</button>
+            <button type="submit" value="no" autofocus>Нет</button>
+        </form>
+        <form method="dialog">
+            <button class="warning-close" type="submit" aria-label="Закрыть"></button>
+        </form>
+    </dialog>
     <dialog class="vision-dialog" id="intro-vision" aria-label="Видение" aria-describedby="intro-message">
         <div class="vision-frame">
             <div class="vision-message vision-story" id="intro-message">
-                <p>После того как Грейс очнулась, а Аня призналась в содеянном, руководство школы объявляет Неделю покаяния.</p>
-                <p>Каждая ученица должна анонимно написать о своих грехах и оставить признание в специальном ящике в часовне.</p>
-                <p>В конце недели исповеди будут сожжены во время общей молитвы в знак духовного очищения. Никто не должен их прочитать.</p>
-                <p>Однако на третий день ученицы начинают получать анонимные письма с цитатами из собственных исповедей.</p>
-                <p>Все письма заканчиваются одинаковой фразой:<br><em>«Бог прощает. Я — нет».</em></p>
-                <p>На следующий вечер в часовне находят без сознания Клэр. Рядом с ней лежат разорванное письмо и фрагмент серебряного браслета.</p>
-                <p>Девушку госпитализируют. Администрация предполагает, что произошел несчастный случай.</p>
-                <p>Игроку предстоит выяснить, кто напал на Клэр и кто стоит за анонимными письмами.</p>
+                <p>Грейс очнулась, а Аня призналась в содеянном. Опасаясь последствий, Лизбет переехала с матерью и братом. После конфликта с Аней Элиз перевелась в другую школу, а Мэдди отправили на лечение РПП.</p>
+                <p>Руководство школы объявляет Неделю покаяния. Каждая ученица должна анонимно признаться в своих грехах и оставить исповедь в ящике в часовне. В конце недели признания будут сожжены во время общей молитвы. Никто не должен их прочитать.</p>
+                <p>Однако на третий день ученицы начинают получать анонимные письма с цитатами из собственных исповедей. Все письма заканчиваются одной фразой:<br><em>«Бог прощает. Я — нет».</em></p>
+                <p>На следующий вечер в часовне находят без сознания Клэр. Рядом лежит разорванное письмо. Девушку госпитализируют. Администрация предполагает, что произошёл несчастный случай.</p>
+                <p>Тебе предстоит выяснить, кто напал на Клэр и кто стоит за анонимными письмами. Начни с часовни.</p>
             </div>
             <form method="dialog">
                 <button type="submit" class="icon-button" aria-label="Закрыть видение" autofocus></button>

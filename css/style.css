@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&display=swap');
+@font-face {
+    font-family: "Golos Text";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/golos-text/latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Golos Text";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/golos-text/cyrillic.woff2") format("woff2");
+    unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
 
 @font-face {
     font-family: "Cormorant Garamond";
@@ -747,7 +762,8 @@ a {
 
 /* Investigation home */
 :root {
-    --case-home-menu-divider: #59434e;
+    --menu-ink: #521715;
+    --menu-paper: #e6bb99;
     --case-home-red-outline: #df8997;
 }
 
@@ -862,48 +878,134 @@ a {
     background-color: var(--color-surface-raised);
 }
 
-.case-home-nav:not([hidden]) {
+body:has(.case-menu-toggle[aria-expanded="true"])::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: rgb(0 0 0 / .5);
+}
+
+.case-menu-window {
     position: absolute;
     top: 100%;
     right: 0;
-    width: min(100%, 22rem);
-    max-height: calc(var(--home-viewport-height) - 100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--case-home-menu-divider);
-    background: var(--color-bg);
+    width: 75vw;
+    height: calc(var(--home-viewport-height, 100vh) - 100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: clip;
+    pointer-events: none;
 }
 
-.case-home-nav a,
+.case-menu-window:has([hidden]) {
+    display: none;
+}
+
+.case-home-nav {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    color: var(--menu-ink);
+}
+
+.case-menu-sheet:not(.is-ready),
+.case-home-nav > a {
+    background: var(--menu-paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body:has(.case-menu-toggle[aria-expanded="true"])::after {
+        animation: dim-menu-background 220ms ease-out;
+    }
+
+    .case-home-nav:not([hidden]) {
+        animation: open-case-menu 220ms ease-out;
+    }
+}
+
+@keyframes dim-menu-background {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes open-case-menu {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
 .case-home-solve {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding-inline: 10px;
     border: 0;
     background: transparent;
     color: var(--color-text);
-}
-
-.case-home-nav a[aria-current] {
-    color: var(--color-selection);
-    background-color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-}
-
-.case-home-solve {
-    padding-inline: 10px;
     font: inherit;
     cursor: pointer;
 }
 
-.case-home-nav > :is(a, button) {
-    flex: none;
-    padding-inline: 16px;
-    border-bottom: 1px solid var(--case-home-menu-divider);
+.case-menu-sheet {
+    position: relative;
+}
+
+.case-menu-sheet img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.case-home-nav :is(a, button) {
+    --print-color: var(--menu-ink);
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    text-align: center;
     text-decoration: none;
+    font: 400 clamp(16px, 3vw, 26px)/1.1 "PT Serif", Georgia, serif;
+}
+
+.case-home-nav > a {
+    padding: 10px;
+    border-top: 1px solid var(--file-heading);
+}
+
+/* Центры надписей на menu.png, 1086 × 1448. */
+.case-menu-sheet > :is(a, button) {
+    position: absolute;
+    left: 3%;
+    width: 94%;
+    height: 13%;
+    transform: translateY(-50%);
+}
+
+.case-menu-sheet > :nth-child(2) { top: 13.6%; }
+.case-menu-sheet > :nth-child(3) { top: 30.2%; }
+.case-menu-sheet > :nth-child(4) { top: 46.4%; }
+.case-menu-sheet > :nth-child(5) { top: 63%; }
+.case-menu-sheet > :nth-child(6) { top: 78.4%; }
+
+.case-menu-sheet.is-ready .print-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.case-home-nav a[aria-current] {
+    --print-color: var(--color-selection);
+    background-color: rgb(240 216 188 / .16);
+}
+
+.case-home-nav :is(a, button):focus-visible {
+    outline: 2px solid var(--file-heading);
+    outline-offset: -3px;
+}
+
+.case-home-nav :is(a, button):active {
+    background-color: rgb(140 32 48 / .18);
 }
 
 .intro-scene {
@@ -919,6 +1021,63 @@ a {
     text-align: center;
     font: italic 500 clamp(16px, 4.65cqw, 38px)/1.16 var(--font-story);
     text-wrap: balance;
+}
+
+/* Общий индикатор загрузки */
+.game-loading:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+}
+
+.loading-gems {
+    position: relative;
+    filter: drop-shadow(0 2px 6px var(--background));
+    width: min(50vw, 240vh);
+    aspect-ratio: 3;
+    /* Видны при первом открытии, пока загружается сама картинка. */
+    --gem-placeholder: radial-gradient(ellipse closest-side, var(--color-white), var(--color-text) 65%, transparent);
+}
+
+.loading-gems::before,
+.loading-gems::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("../img/main/loading.webp") center / contain no-repeat,
+        var(--gem-placeholder) 25.37% 49.6% / 5% 15% no-repeat,
+        var(--gem-placeholder) 37.68% 49.6% / 5% 15% no-repeat,
+        var(--gem-placeholder) 50% 49.6% / 5% 15% no-repeat,
+        var(--gem-placeholder) 62.37% 49.6% / 5% 15% no-repeat,
+        var(--gem-placeholder) 74.74% 49.6% / 5% 15% no-repeat;
+}
+
+.loading-gems::before {
+    opacity: .46;
+}
+
+.loading-gems::after {
+    filter: brightness(1.55);
+    animation: light-gems 1.25s steps(1) infinite;
+}
+
+/* Центры пяти страз на исходном изображении 2172 × 724. */
+@keyframes light-gems {
+    0% { clip-path: ellipse(3.2% 9.5% at 26.6% 49.6%); }
+    20% { clip-path: ellipse(3.2% 9.5% at 38.3% 49.6%); }
+    40% { clip-path: ellipse(3.2% 9.5% at 50% 49.6%); }
+    60% { clip-path: ellipse(3.2% 9.5% at 61.75% 49.6%); }
+    80%, 100% { clip-path: ellipse(3.2% 9.5% at 73.5% 49.6%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-gems::after {
+        animation: none;
+        filter: none;
+    }
 }
 
 .vision-scene {
@@ -941,33 +1100,24 @@ a {
 }
 
 .diary-family .paper-choice {
-    left: 50%;
-    width: 58%;
-    height: max(44px, 8cqw);
+    left: 50.2%;
+    width: 61.6%;
+    height: max(44px, 6.56cqw);
     transform: translate(-50%, -50%);
     justify-content: center;
-}
-
-/* Чистое поле четвертой записки со стрелкой, без подписи «Автор». */
-.diary-family .paper-choice::before {
-    content: "";
-    position: absolute;
-    width: 100%;
-    aspect-ratio: 520 / 66;
-    background: url("../img/evidence/Confessions_Mobile.png?v=3") 68% 81.7% / 193.46% auto no-repeat;
-    border-radius: 1.8cqw;
-    box-shadow: 0 .25cqw .6cqw rgb(36 21 15 / 35%);
-    pointer-events: none;
+    border-radius: 2cqw;
+    font: 400 clamp(14px, 3.9cqw, 25px)/1.1 "PT Serif", Georgia, serif;
 }
 
 .diary-family .paper-value {
-    position: relative;
-    margin-right: 6%;
+    margin-right: 9%;
+    white-space: nowrap;
 }
 
-.diary-family .paper-choice:nth-of-type(1) { top: 32.3%; }
-.diary-family .paper-choice:nth-of-type(2) { top: 50.2%; }
-.diary-family .paper-choice:nth-of-type(3) { top: 68.2%; }
+/* Центры напечатанных полей на третьей странице (1006 × 1564). */
+.diary-family .paper-choice:nth-of-type(1) { top: 32.29%; }
+.diary-family .paper-choice:nth-of-type(2) { top: 49.49%; }
+.diary-family .paper-choice:nth-of-type(3) { top: 67.55%; }
 
 .diary-pages:not([hidden]) {
     top: 60%;
@@ -1198,7 +1348,7 @@ a {
 }
 
 @media (min-width: 768px) and (not (pointer: coarse)) {
-    /* На Main.png текст уже напечатан. */
+    /* На main.webp текст уже напечатан. */
     .intro-story {
         width: 1px;
         height: 1px;
@@ -1231,7 +1381,7 @@ a {
     aspect-ratio: 3 / 4;
     padding-top: max(0px, 7.67% - 22px);
     container-type: inline-size;
-    background: url("../img/main/Vision.png") center / contain no-repeat;
+    background: url("../img/main/vision.webp") center / contain no-repeat;
 }
 
 .vision-dialog::backdrop {
@@ -1307,6 +1457,11 @@ a {
 }
 
 .phone-scene .vision-button {
+    /* Центр круглой клавиши на claries-phone5.webp — (520, 1276) из 1044 × 1507. */
+    position: absolute;
+    inset: 84.67% auto auto 49.81%;
+    transform: translate(-50%, -50%);
+    width: 72%;
     filter: none;
 }
 
@@ -1316,6 +1471,51 @@ a {
 
 .case-home-scene .room-hotspot {
     transform: translateY(-50%);
+}
+
+.map-locked {
+    height: 6.5%;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.map-dorm {
+    left: 53%;
+    top: 27.7%;
+    width: 11%;
+}
+
+.map-library {
+    left: 29%;
+    top: 56%;
+    width: 11%;
+}
+
+.map-refectory {
+    left: 74%;
+    top: 59.3%;
+    width: 11%;
+}
+
+.map-garden {
+    left: 67.7%;
+    top: 75.4%;
+    width: 7.3%;
+}
+
+.map-entrance {
+    left: 36.8%;
+    top: 87%;
+    width: 12.5%;
+}
+
+.map-school {
+    display: none;
+}
+
+.map-canteen {
+    display: none;
 }
 
 .map-room-link {
@@ -1344,9 +1544,8 @@ a {
 }
 
 @media (hover: hover) {
-    .case-home-nav a:not([aria-current]):hover,
-    .case-home-solve:hover {
-        background-color: var(--color-surface-raised);
+    .case-home-nav :is(a, button):not([aria-current]):hover {
+        background-color: rgb(255 255 255 / .22);
     }
 
     .case-home-scene .room-hotspot:hover {
@@ -1354,79 +1553,149 @@ a {
     }
 }
 
-.case-home-verdict {
-    width: min(28rem, calc(100% - 32px));
-    max-height: calc(var(--home-viewport-height) - 32px);
-    padding: 24px;
-    border: 1px solid var(--case-home-red-outline);
-    background: var(--color-bg);
-    color: var(--color-text);
-}
-
-.case-home-verdict p {
-    margin-block: 12px 20px;
-}
-
-.case-home-verdict::backdrop {
-    background: rgb(0 0 0 / .75);
-}
-
-.start-dialog {
-    width: min(30rem, calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-    max-height: calc(var(--home-viewport-height) - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y: auto;
-}
-
-.start-dialog h2 {
-    padding-right: 32px;
-    font: 600 clamp(22px, 4vw, 30px)/1.15 Georgia, serif;
-}
-
-.start-dialog .icon-button {
-    position: absolute;
-    inset: 6px 6px auto auto;
-    width: 44px;
-    height: 44px;
+/* Видимая часть рамки Warning.png без внешних прозрачных полей. */
+.warning-dialog {
+    width: min(820px, calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+        calc((var(--home-viewport-height, 100vh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2.19));
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 1440 / 656;
+    container-type: inline-size;
+    margin: auto;
     border: 0;
-    background: transparent;
-    color: inherit;
-    font-size: 26px;
-    cursor: pointer;
+    padding: 0;
+    background: transparent url("../img/main/warning.webp") 50% 52% / 116.111% auto no-repeat;
+    text-align: center;
 }
 
-.start-actions {
+.warning-dialog::backdrop {
+    background: rgb(0 0 0 / .68);
+}
+
+.warning-copy {
+    position: absolute;
+    inset: 23% 13% 25%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: center;
+    overflow-y: auto;
+    gap: .28em;
+    font: 600 clamp(16px, 3.65cqw, 30px)/1.16 var(--font-story);
+    text-wrap: balance;
 }
 
-.start-actions .btn {
-    flex: 1 1 11rem;
+.warning-copy > * {
+    flex: none;
+    margin: 0;
+}
+
+.warning-copy h2 {
+    font: 700 1.12em/1.1 var(--font-story);
+    --print-color: var(--file-heading);
+}
+
+.warning-dialog button {
+    border: 0;
+    padding: 0;
     min-height: 44px;
-    padding: 8px;
-    border: 1px solid var(--case-home-red-outline);
-    border-radius: 4px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    font: inherit;
-    font-weight: 600;
+    background-color: transparent;
     cursor: pointer;
 }
 
-.start-actions .btn-primary {
-    background: var(--color-selection);
-    border-color: var(--color-accent);
+.warning-actions {
+    position: absolute;
+    left: 50%;
+    top: 87.8%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    width: 29%;
+    min-width: 92px;
+}
+
+.warning-actions button {
+    flex: 1;
+    color: var(--color-text);
+    font: 600 clamp(14px, 2.85cqw, 23px)/1.05 "Golos Text", sans-serif;
+    min-height: max(44px, 6.5cqw);
+}
+
+.warning-dialog:not(.warning-choice) .warning-actions button + button {
+    border-left: 1px solid currentColor;
+}
+
+.warning-close {
+    position: absolute;
+    left: 93.55%;
+    top: 14.8%;
+    transform: translate(-50%, -50%);
+    width: max(44px, 8.5%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.warning-choice {
+    background-image: url("../img/main/warning-2.webp");
+}
+
+.warning-choice .warning-copy {
+    inset: 20% 13% 47%;
+    font-size: clamp(16px, 3.3cqw, 27px);
+}
+
+/* Центры плашек на исходнике — (833, 566) и (833, 694). */
+.warning-choice .warning-actions {
+    left: 49.83%;
+    top: 73.45%;
+    flex-direction: column;
+    height: 39%;
+    width: 31%;
+}
+
+.warning-choice .warning-actions button {
+    min-height: 0;
+    font-size: clamp(12px, 3cqw, 23px);
+    border-radius: 999px;
+}
+
+.warning-dialog button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
 }
 
 @media (hover: hover) {
-    .start-dialog button:hover {
-        border-color: var(--color-text);
+    .warning-dialog button:hover {
         text-decoration: underline;
+        box-shadow: inset 0 0 0 1px var(--case-home-red-outline);
     }
 }
 
-.start-dialog button:active {
-    background: var(--color-surface-raised);
+.warning-dialog button:active {
+    opacity: .8;
+}
+
+@container (max-width: 500px) {
+    .warning-actions {
+        top: min(87.8%, 100% - 22px);
+    }
+
+    .warning-close {
+        left: min(93.55%, 100% - 22px);
+    }
+
+    #start-question {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .warning-copy {
+        inset: 20% 12% 26%;
+        gap: 0;
+        font-size: 16px;
+    }
 }
 
 @media (pointer: coarse), (max-width: 767px) {
@@ -1437,6 +1706,46 @@ a {
 
     .intro-scene {
         max-height: none;
+    }
+
+    .map-dorm {
+        display: block;
+        left: 21%;
+        top: 32.7%;
+        width: 24%;
+    }
+
+    .map-library {
+        display: block;
+        left: 70%;
+        top: 51%;
+        width: 23%;
+    }
+
+    .map-refectory {
+        display: none;
+    }
+
+    .map-garden {
+        display: none;
+    }
+
+    .map-entrance {
+        display: none;
+    }
+
+    .map-school {
+        display: block;
+        left: 10%;
+        top: 46.4%;
+        width: 25%;
+    }
+
+    .map-canteen {
+        display: block;
+        left: 68%;
+        top: 63.8%;
+        width: 21%;
     }
 
     .map-room-link {
@@ -1495,52 +1804,63 @@ a {
 
 @media (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 767px) {
     .room-hotspot-diary {
-        left: 2%;
-        top: 54%;
-        width: 62%;
-        height: 32%;
+        left: 0;
+        top: 56%;
+        width: 63%;
+        height: 36%;
+        clip-path: polygon(0 11%, 49% 0, 67% 21%, 74% 22%, 100% 66%, 100% 78%, 29% 100%, 0 48%);
     }
 
     .room-hotspot-phone {
-        left: 76%;
-        top: 56%;
-        width: 23%;
-        height: 18%;
+        left: 70%;
+        top: 59%;
+        width: 26%;
+        height: 20.5%;
+        clip-path: polygon(0 5%, 48% 0, 69% 46%, 100% 83%, 97% 95%, 55% 100%, 23% 60%);
     }
 
     .chapel-letter {
-        left: 10%;
-        top: 56.5%;
-        width: 44%;
-        height: 9.5%;
+        left: 8%;
+        top: 60%;
+        width: 45.5%;
+        height: 11.6%;
+        clip-path: polygon(0 24%, 77% 0, 100% 62%, 13% 100%);
     }
 
     .chapel-box {
-        left: 52%;
-        top: 36%;
-        width: 47%;
-        height: 22%;
+        left: 48%;
+        top: 38%;
+        width: 46%;
+        height: 25.3%;
+        clip-path: polygon(0 15%, 25% 0, 100% 4%, 99% 86%, 88% 100%, 0 86%);
     }
 
     .chapel-log {
-        left: 28%;
-        top: 66.5%;
-        width: 67%;
-        height: 24%;
+        left: 24%;
+        top: 68.3%;
+        width: 68%;
+        height: 30%;
+        clip-path: polygon(0 11%, 55% 0, 100% 65%, 100% 79%, 29% 100%, 0 24%);
     }
 
     .office-case-file {
-        left: 5%;
-        top: 49%;
-        width: 42%;
-        height: 23%;
+        left: 2%;
+        top: 50%;
+        width: 54%;
+        height: 26.5%;
+        clip-path: polygon(0 16%, 73% 0, 100% 40%, 92% 43%, 84% 90%, 26% 100%);
     }
 
     .office-diary {
-        left: 48%;
-        top: 58%;
-        width: 49%;
-        height: 29%;
+        left: 43.5%;
+        top: 60.5%;
+        width: 51.5%;
+        height: 31.7%;
+        clip-path: polygon(17% 3%, 24% 0, 95% 5%, 100% 100%, 0 95%);
+    }
+
+    .room-frame .room-hotspot:focus-visible {
+        clip-path: none;
     }
 
 }
@@ -1552,7 +1872,7 @@ a {
 
 .final-story {
     position: absolute;
-    inset: 39.5% 8% 28.5%;
+    inset: 39.5% 13% 28.5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1632,7 +1952,7 @@ a {
     --print-color: var(--file-heading);
 }
 
-/* Центры строк «Автор» на Confessions_Mobile.png (1006 × 1564). */
+/* Центры строк «Автор» на confessions-mobile.webp (1006 × 1564). */
 .confession-choice:nth-of-type(1) { top: 19.55%; left: 37%; width: 45%; --note-angle: -2deg; }
 .confession-choice:nth-of-type(2) { top: 35.9%; left: 35%; width: 48%; --note-angle: 1deg; }
 .confession-choice:nth-of-type(3) { top: 60.1%; left: 29.3%; width: 51%; --note-angle: -1deg; }
@@ -1706,23 +2026,13 @@ a {
     max-width: 600px;
 }
 
+/* Границы строк и центры страз в координатах evidence-mobile.webp (1005 × 1565). */
 .clue-row {
     position: absolute;
-    left: 8%;
-    width: 85%;
-    height: 9.2%;
-    transform: translateY(-50%);
-}
-
-.locked-clue-dialog {
-    text-align: center;
-}
-
-.locked-clue-dialog .case-home-solve {
-    margin-top: 16px;
-    min-height: 44px;
-    border: 1px solid var(--case-home-red-outline);
-    border-radius: 4px;
+    left: calc(80 / 1005 * 100%);
+    width: calc(850 / 1005 * 100%);
+    top: calc(var(--row-top) / 1565 * 100%);
+    height: calc((var(--row-bottom) - var(--row-top)) / 1565 * 100%);
 }
 
 .locked-clue,
@@ -1743,13 +2053,14 @@ a {
 }
 
 .clue-row a::after,
-.final-clue.is-available::after {
+.final-clue.is-viewed::after {
     content: "";
     position: absolute;
-    left: var(--gem-x);
-    top: 50%;
+    left: calc((var(--gem-x) - 80) / 850 * 100%);
+    top: calc((var(--gem-y) - var(--row-top)) / (var(--row-bottom) - var(--row-top)) * 100%);
     transform: translate(-50%, -50%);
-    width: 3.6%;
+    width: calc(27 / 850 * 100%);
+    pointer-events: none;
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, var(--color-text), var(--clue-ruby) 28%, transparent 85%);
@@ -1757,47 +2068,79 @@ a {
 }
 
 .clue-row:nth-of-type(1) {
-    top: 21.26%;
-    --gem-x: 93.29%;
+    --row-top: 225;
+    --row-bottom: 380;
+    --gem-x: 868;
+    --gem-y: 326;
 }
 
 .clue-row:nth-of-type(2) {
-    top: 30.63%;
-    --gem-x: 93.29%;
+    --row-top: 380;
+    --row-bottom: 538;
+    --gem-x: 871;
+    --gem-y: 470;
 }
 
 .clue-row:nth-of-type(3) {
-    top: 39.93%;
-    --gem-x: 92.94%;
+    --row-top: 538;
+    --row-bottom: 688;
+    --gem-x: 871;
+    --gem-y: 613;
 }
 
 .clue-row:nth-of-type(4) {
-    top: 49.80%;
-    --gem-x: 92.00%;
+    --row-top: 688;
+    --row-bottom: 835;
+    --gem-x: 867;
+    --gem-y: 765;
 }
 
 .clue-row:nth-of-type(5) {
-    top: 59.33%;
-    --gem-x: 90.35%;
+    --row-top: 835;
+    --row-bottom: 977;
+    --gem-x: 852;
+    --gem-y: 908;
 }
 
 .clue-row:nth-of-type(6) {
-    top: 68.98%;
-    --gem-x: 90.71%;
+    --row-top: 977;
+    --row-bottom: 1120;
+    --gem-x: 858;
+    --gem-y: 1050;
 }
 
 .clue-row:nth-of-type(7) {
-    top: 78.96%;
-    --gem-x: 89.29%;
+    --row-top: 1120;
+    --row-bottom: 1280;
+    --gem-x: 841;
+    --gem-y: 1200;
 }
 
-.clue-row:last-child {
-    top: 90.52%;
-    --gem-x: 92%;
+.clue-row:nth-of-type(8) {
+    --row-top: 1280;
+    --row-bottom: 1466;
+    --gem-x: 865;
+    --gem-y: 1373;
+}
+
+html:has(#last-confession[open]) {
+    overflow: hidden;
+}
+
+#last-confession {
+    scrollbar-gutter: stable both-edges;
 }
 
 #confession-story {
+    inset-inline: 5.5%;
+    align-items: center;
     overflow-y: auto;
+}
+
+#confession-story p {
+    width: 100%;
+    max-width: none;
+    margin: 0;
 }
 
 #confession-title {

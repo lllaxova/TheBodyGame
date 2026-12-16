@@ -6,12 +6,13 @@
     <meta name="supported-color-schemes" content="light">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Личный дневник Терезы — KillCritic</title>
-    <link rel="stylesheet" href="../css/style.css?v=paper-choice-1">
+    <link rel="stylesheet" href="../css/style.css?v=paper-choice-2">
+    <script defer src="../js/loading.js"></script>
 </head>
 <body class="room-item-page">
     <script src="../js/case-navigation.js"></script>
     <main class="teresa-diary vision-scene" aria-label="Личный дневник Терезы">
-        <img class="room-image" id="diary-page" src="../img/evidence/teresa-diary1.png" width="1005" height="1565" alt="Дневник сестры Терезы. Страница 1">
+        <img fetchpriority="high" class="room-image" id="diary-page" src="../img/evidence/teresa-diary1.webp" width="1005" height="1565" alt="Дневник сестры Терезы. Страница 1">
         <div class="diary-family" role="group" aria-label="Восстанови семейную связь" hidden>
             <label class="paper-choice">
                 <select name="grandmother" aria-label="Бабушка"></select>
@@ -26,7 +27,7 @@
                 <span class="paper-value print-text" aria-hidden="true">Выбрать имя</span>
             </label>
             <button type="button" class="vision-button" aria-haspopup="dialog">
-                <img src="../img/main/Check_Button.png" width="1774" height="887" alt="Проверить">
+                <img src="../img/main/check-button.webp" width="1774" height="887" alt="Проверить">
             </button>
         </div>
     </main>
@@ -39,10 +40,15 @@
         </button>
         <p role="status" hidden></p>
     </nav>
-    <dialog class="case-home-verdict locked-clue-dialog" id="family-retry" aria-labelledby="retry-title">
-        <h2 id="retry-title">Попробуй еще раз</h2>
+    <dialog class="warning-dialog" id="family-retry" aria-labelledby="retry-title">
+        <div class="warning-copy">
+            <h2 class="print-text" id="retry-title">Попробуй еще раз</h2>
+        </div>
+        <form class="warning-actions" method="dialog">
+            <button type="submit" autofocus>Закрыть</button>
+        </form>
         <form method="dialog">
-            <button type="submit" class="case-home-solve" autofocus>Закрыть</button>
+            <button class="warning-close" type="submit" aria-label="Закрыть"></button>
         </form>
     </dialog>
     <dialog class="vision-dialog" id="family-vision" aria-label="Видение" aria-describedby="family-message">
@@ -101,6 +107,7 @@
             const target = current + Number(arrow.dataset.step);
             const keyboard = event.detail === 0;
             const next = new Image();
+            const finish = window.gameLoading?.begin();
             back.disabled = forward.disabled = true;
             notice.hidden = true;
             clearTimeout(noticeTimer);
@@ -108,7 +115,9 @@
                 await new Promise((resolve, reject) => {
                     next.onload = resolve;
                     next.onerror = reject;
-                    next.src = `../img/evidence/teresa-diary${target}.png`;
+                    next.src = target === lastPage
+                        ? '../img/evidence/teresa-diary3.webp?v=2'
+                        : `../img/evidence/teresa-diary${target}.webp`;
                 });
                 page.src = next.src;
                 page.width = next.naturalWidth;
@@ -124,6 +133,7 @@
                 notice.hidden = false;
                 noticeTimer = setTimeout(() => { notice.hidden = true; }, 2500);
             } finally {
+                finish?.();
                 back.disabled = forward.disabled = false;
                 if (keyboard) {
                     const visible = back.hidden ? forward : back;
