@@ -24,7 +24,7 @@
     }
     const sections = [
         ['main/main.html', 'Главная'],
-        ['main/map.html', 'Локации'],
+        ['main/map.html', 'Локация'],
         ['main/witnesses.html', 'Свидетели'],
         ['main/clues.html', 'Улики']
     ];
@@ -61,7 +61,7 @@
         <div class="case-menu-window">
             <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования" hidden>
                 <div class="case-menu-sheet">
-                    <img width="851" height="1847" alt="">
+                    <img width="851" height="1849" alt="">
                     <button type="button" class="case-menu-close" aria-label="Закрыть меню"></button>
                     <button type="button" class="case-home-solve"><span class="print-text">Раскрыть преступление</span></button>
                 </div>
@@ -91,7 +91,7 @@
     let scene;
     const resizeMenu = () => {
         const bounds = scene.getBoundingClientRect();
-        menuWindow.style.width = bounds.height * 851 / 1847 + 'px';
+        menuWindow.style.width = bounds.height * 851 / 1849 + 'px';
         menuWindow.style.right = header.getBoundingClientRect().right - bounds.right + 'px';
         menuWindow.style.height = bounds.height + 'px';
     };
@@ -135,7 +135,7 @@
 
     function setMenu(open) {
         if (open) {
-            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.png', root);
+            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.webp?v=1849', root);
             scene ??= document.querySelector('.case-home-scene, .final-scene, .room-frame');
             if (scene) {
                 resizeMenu();

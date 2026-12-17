@@ -891,6 +891,7 @@ body:has(.case-menu-toggle[aria-expanded="true"])::after {
     top: 100%;
     right: 0;
     width: min(320px, 75%);
+    min-width: min(185px, 75%);
     max-width: 75%;
     height: calc(var(--home-viewport-height, 100vh) - 100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow: clip;
@@ -975,19 +976,19 @@ body:has(.case-menu-toggle[aria-expanded="true"])::after {
     border-top: 1px solid var(--file-heading);
 }
 
-/* Центры надписей на menu.png, 851 × 1847. */
+/* Центры надписей на menu.webp, 851 × 1849. */
 .case-menu-sheet > :is(a, button) {
     position: absolute;
     left: 3%;
     width: 94%;
-    height: 9.5%;
-    min-height: 0;
+    height: 8.8%;
+    min-height: min(44px, 9%);
     transform: translateY(-50%);
 }
 
 .case-menu-sheet > .case-menu-close {
-    top: max(22px, 7%);
-    left: min(87%, 100% - 22px);
+    top: max(22px, 6.9%);
+    left: min(87.4%, 100% - 22px);
     transform: translate(-50%, -50%);
     width: max(44px, 14%);
     min-height: 44px;
@@ -1001,11 +1002,11 @@ body:has(.case-menu-toggle[aria-expanded="true"])::after {
     color: var(--menu-ink);
 }
 
-.case-menu-sheet > :nth-child(3) { top: 26%; }
-.case-menu-sheet > :nth-child(4) { top: 35.5%; }
-.case-menu-sheet > :nth-child(5) { top: 45.3%; }
-.case-menu-sheet > :nth-child(6) { top: 55%; }
-.case-menu-sheet > :nth-child(7) { top: 64.8%; }
+.case-menu-sheet > :nth-child(3) { top: 25.8%; }
+.case-menu-sheet > :nth-child(4) { top: 34.9%; }
+.case-menu-sheet > :nth-child(5) { top: 44.5%; }
+.case-menu-sheet > :nth-child(6) { top: 54.2%; }
+.case-menu-sheet > :nth-child(7) { top: 63.7%; }
 
 .case-menu-sheet.is-ready .print-text {
     position: absolute;
