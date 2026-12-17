@@ -1555,11 +1555,14 @@ body:has(.case-menu-toggle[aria-expanded="true"])::after {
 
 /* Видимая часть рамки Warning.png без внешних прозрачных полей. */
 .warning-dialog {
-    width: min(820px, calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)),
-        calc((var(--home-viewport-height, 100vh) - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2.19));
+    /* В WebKit окно с абсолютно позиционированным содержимым может получить нулевую высоту. */
+    --warning-width: min(820px,
+        calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)),
+        calc((var(--home-viewport-height, 100vh) - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 2.19));
+    width: var(--warning-width);
+    height: calc(var(--warning-width) * 656 / 1440);
     max-width: none;
     max-height: none;
-    aspect-ratio: 1440 / 656;
     container-type: inline-size;
     margin: auto;
     border: 0;
