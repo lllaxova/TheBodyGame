@@ -61,7 +61,8 @@
         <div class="case-menu-window">
             <nav id="case-navigation" class="case-home-nav" aria-label="Разделы расследования" hidden>
                 <div class="case-menu-sheet">
-                    <img width="1086" height="1448" alt="">
+                    <img width="851" height="1847" alt="">
+                    <button type="button" class="case-menu-close" aria-label="Закрыть меню"></button>
                     <button type="button" class="case-home-solve"><span class="print-text">Раскрыть преступление</span></button>
                 </div>
             </nav>
@@ -84,7 +85,17 @@
     const artwork = sheet.querySelector('img');
     artwork.addEventListener('load', () => sheet.classList.add('is-ready'));
     const verdict = header.querySelector('dialog');
-    const solve = menu.querySelector('button');
+    const solve = sheet.querySelector('.case-home-solve');
+    const closeMenu = sheet.querySelector('.case-menu-close');
+    const menuWindow = menu.parentElement;
+    let scene;
+    const resizeMenu = () => {
+        const bounds = scene.getBoundingClientRect();
+        menuWindow.style.width = bounds.height * 851 / 1847 + 'px';
+        menuWindow.style.right = header.getBoundingClientRect().right - bounds.right + 'px';
+        menuWindow.style.height = bounds.height + 'px';
+    };
+    const menuObserver = new ResizeObserver(resizeMenu);
     const finalLink = document.createElement('a');
     finalLink.href = new URL(finalPage, root);
     finalLink.append(solve.firstElementChild.cloneNode(true));
@@ -124,9 +135,17 @@
 
     function setMenu(open) {
         if (open) {
-            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.webp?v=4', root);
+            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.png', root);
+            scene ??= document.querySelector('.case-home-scene, .final-scene, .room-frame');
+            if (scene) {
+                resizeMenu();
+                menuObserver.observe(scene);
+                menuObserver.observe(header);
+            }
             const action = canSolve() ? finalLink : solve;
             if (action !== sheet.lastElementChild) sheet.lastElementChild.replaceWith(action);
+        } else {
+            menuObserver.disconnect();
         }
         menu.hidden = !open;
         if (open) menu.scrollTop = 0;
@@ -134,6 +153,10 @@
     }
 
     toggle.addEventListener('click', () => setMenu(menu.hidden));
+    closeMenu.addEventListener('click', () => {
+        setMenu(false);
+        toggle.focus();
+    });
     document.addEventListener('pointerdown', event => {
         if (!header.contains(event.target)) setMenu(false);
     });
