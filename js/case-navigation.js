@@ -24,7 +24,7 @@
     }
     const sections = [
         ['main/main.html', 'Главная'],
-        ['main/map.html', 'Локация'],
+        ['main/map.html', 'Локации'],
         ['main/witnesses.html', 'Свидетели'],
         ['main/clues.html', 'Улики']
     ];
@@ -135,7 +135,7 @@
 
     function setMenu(open) {
         if (open) {
-            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.webp?v=1849', root);
+            if (!artwork.hasAttribute('src')) artwork.src = new URL('img/main/menu.webp?v=273fca01', root);
             scene ??= document.querySelector('.case-home-scene, .final-scene, .room-frame');
             if (scene) {
                 resizeMenu();
